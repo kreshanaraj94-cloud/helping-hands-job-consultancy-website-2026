@@ -1,160 +1,139 @@
 <!DOCTYPE html>
 <html>
-	<head>
-		<meta charset="utf-8">
-		<title>Helping Hands Job Consultancy</title>
+<head>
+    <meta charset="utf-8">
+    <title>Helping Hands Job Consultancy</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="google-site-verification" content="5vjWzLzgc1-6fB5EEJjZ3lzvrr4lPtRQ13hnye1XZJY" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
 
-		<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="google-site-verification" content="SvjWzlZgc1-6fB5EEjJz3l2vrr4lPtRQi3hnye1X2JY" />
-		<!-- MATERIAL DESIGN ICONIC FONT -->
-		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+<body>
 
-		
-		<!-- STYLE CSS -->
-		<link rel="stylesheet" href="style.css">
-	</head>
+<!-- Navigation Bar Start -->
+<nav class="navbar">
+    <div class="nav-logo">Helping Hands</div>
+    <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#jobs">Jobs</a></li>
+        <li><a href="#contact">Contact Us</a></li>
+    </ul>
+</nav>
+<!-- Navigation Bar End -->
 
-	<body>
-    <!-- Navigation Bar Start -->
-    <nav class="navbar">
-        <div class="nav-logo">Helping Hands</div>
-        <ul class="nav-links">
-            <li><a href="#home">Home</a></li>
-            <li><a href="#about">About Us</a></li>
-            <li><a href="#services">Services</a></li>
-            <li><a href="#contact">Contact Us</a></li>
-        </ul>
-    </nav>
-    <!-- Navigation Bar End -->
-
-    
-
-
-		<div class="wrapper">
-			<div class="image-holder"><img src="banner.jpg" alt="Banner" style="width: 100%;">
-
-				<img src="logo.png" alt="Helping Hands Logo" width="180">
-			</div>
-			<div class="form-inner">
-			"<form action="https://formspree.io/f/xeajrgbq" method="POST">
-
-					<div class="form-header">
-						<h3>Sign up</h3>
-						<img src="sign-up.png" alt="" class="sign-up-icon">
-					</div>
-					<div class="form-group">
-						<label for="">Username:</label>
-						<input type="text" name="username" class="form-control" data-validation="length alphanumeric" data-validation-length="min4-max12">
-
-					</div>
-				<div class="form-group">
-    <label for="">E-mail:</label>
-    <input type="text" name="email" class="form-control" data-validation="email">
+<!-- Main Registration Section Start -->
+<div class="wrapper" id="home">
+    <div class="inner">
+        <div class="image-holder">
+            <img src="banner.jpg" alt="Banner" style="width:100%;">
+            <img src="logo.png" alt="Helping Hands Logo" width="180">
+        </div>
+        <form action="https://formspree.io/f/xeajrgbq" method="POST" class="form-inner">
+            <div class="form-header">
+                <h3>Sign Up</h3>
+                <img src="sign-up.png" alt="" class="sign-up-icon">
+            </div>
+            <div class="form-group">
+                <label for="">Username:</label>
+                <input type="text" name="username" class="form-control" data-validation="length alphanumeric" data-validation-length="3-12" required>
+            </div>
+            <div class="form-group">
+                <label for="">E-mail:</label>
+                <input type="text" name="email" class="form-control" data-validation="email" required>
+            </div>
+            <div class="form-group">
+                <label for="">Password:</label>
+                <input type="password" name="password" class="form-control" data-validation="length" data-validation-length="min8" required>
+            </div>
+            <button type="submit">Create my account</button>
+            <div class="socials">
+                <p>Sign up with social platforms</p>
+                <a href="#" class="socials-icon"><i class="fa fa-facebook"></i></a>
+                <a href="#" class="socials-icon"><i class="fa fa-instagram"></i></a>
+                <a href="#" class="socials-icon"><i class="fa fa-twitter"></i></a>
+                <a href="#" class="socials-icon"><i class="fa fa-globe"></i></a>
+            </div>
+        </form>
+    </div>
 </div>
-<div class="form-group">
-    <label for="">Password:</label>
-    <input type="password" class="form-control" data-validation="length" data-validation-length="min8">
-</div>
+<!-- Main Registration Section End -->
 
-
-
-
-					<button>create my account</button>
-					<div class="socials">
-						<p>Sign up with social platforms</p>
-						<a href="#" class="socials-icon">
-    <i class="fa fa-facebook"></i>
-</a>
-<a href="#" class="socials-icon">
-    <i class="fa fa-instagram"></i>
-</a>
-<a href="#" class="socials-icon">
-    <i class="fa fa-twitter"></i>
-</a>
-<a href="#" class="socials-icon">
-    <i class="fa fa-globe"></i>
-</a>
-
-					</div>
-				</form>
-				<!-- About & Services Section Start -->
-<div id="about" style="padding: 30px; background-color: #f9f9f9; text-align: center;">
+<!-- About Section Start -->
+<div id="about" class="section-container bg-light">
     <h2>About Us</h2>
-    <p style="max-width: 800px; margin: 10px auto; color: #555;">
+    <p class="section-desc">
         Helping Hands Job Consultancy is dedicated to bridging the gap between job seekers and top employers. We help candidates find trusted job opportunities across various industries with complete guidance and support.
     </p>
 </div>
+<!-- About Section End -->
 
-<div id="services" style="padding: 30px; text-align: center;">
+<!-- Services Section Start -->
+<div id="services" class="section-container">
     <h2>Our Services</h2>
-    <div style="display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin-top: 20px;">
-        <div style="border: 1px solid #ddd; padding: 20px; border-radius: 8px; width: 250px;">
+    <div class="card-grid">
+        <div class="info-card">
             <h3>Job Placement</h3>
             <p>Direct placement support in verified companies.</p>
         </div>
-        <div style="border: 1px solid #ddd; padding: 20px; border-radius: 8px; width: 250px;">
+        <div class="info-card">
             <h3>Career Guidance</h3>
             <p>Expert advice to help you choose the right career path.</p>
         </div>
-        <div style="border: 1px solid #ddd; padding: 20px; border-radius: 8px; width: 250px;">
+        <div class="info-card">
             <h3>Resume Building</h3>
             <p>Professional assistance to highlight your strengths.</p>
         </div>
     </div>
 </div>
-<!-- About & Services Section End -->
-			<!-- Job Openings Section Start -->
-<div id="jobs" style="padding: 40px 20px; background-color: #fff; text-align: center;">
+<!-- Services Section End -->
+
+<!-- Job Openings Section Start -->
+<div id="jobs" class="section-container bg-light">
     <h2>Current Job Openings</h2>
-    <p style="color: #555; margin-bottom: 30px;">Apply for the latest opportunities tailored for you.</p>
+    <p class="section-desc">Apply for the latest opportunities tailored for you.</p>
     
-    <div style="display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;">
-        
-        <!-- Job Card 1 -->
-        <div style="border: 1px solid #ddd; padding: 20px; border-radius: 8px; width: 300px; text-align: left; box-shadow: 0 4px 8px rgba(0,0,0,0.05);">
-            <h3 style="color: #0b4d26; margin-top: 0;">Sales Executive</h3>
-            <p style="margin: 8px 0;"><strong>Location:</strong> Moradabad / Noida</p>
-            <p style="margin: 8px 0;"><strong>Salary:</strong> ₹15,000 - ₹20,000 / month</p>
-            <p style="margin: 8px 0;"><strong>Eligibility:</strong> Any Graduate</p>
-            <a href="#contact" style="display: block; background-color: #0b4d26; color: white; text-align: center; padding: 10px; border-radius: 5px; text-decoration: none; margin-top: 15px;">Apply Now</a>
+    <div class="card-grid">
+        <div class="job-card">
+            <h3 class="job-title">Sales Executive</h3>
+            <p><strong>Location:</strong> Moradabad / Noida</p>
+            <p><strong>Salary:</strong> ₹15,000 - ₹20,000 / month</p>
+            <p><strong>Eligibility:</strong> Any Graduate</p>
+            <a href="#home" class="apply-btn">Apply Now</a>
         </div>
 
-        <!-- Job Card 2 -->
-        <div style="border: 1px solid #ddd; padding: 20px; border-radius: 8px; width: 300px; text-align: left; box-shadow: 0 4px 8px rgba(0,0,0,0.05);">
-            <h3 style="color: #0b4d26; margin-top: 0;">Back Office Executive</h3>
-            <p style="margin: 8px 0;"><strong>Location:</strong> Work from Home</p>
-            <p style="margin: 8px 0;"><strong>Salary:</strong> ₹12,000 - ₹15,000 / month</p>
-            <p style="margin: 8px 0;"><strong>Eligibility:</strong> 12th Pass / Basic Computer</p>
-            <a href="#contact" style="display: block; background-color: #0b4d26; color: white; text-align: center; padding: 10px; border-radius: 5px; text-decoration: none; margin-top: 15px;">Apply Now</a>
+        <div class="job-card">
+            <h3 class="job-title">Back Office Executive</h3>
+            <p><strong>Location:</strong> Work from Home</p>
+            <p><strong>Salary:</strong> ₹12,000 - ₹15,000 / month</p>
+            <p><strong>Eligibility:</strong> 12th Pass / Basic Computer</p>
+            <a href="#home" class="apply-btn">Apply Now</a>
         </div>
-
     </div>
 </div>
 <!-- Job Openings Section End -->
-	
 
-			</div>
-			
-		</div>
-		<!-- Contact & Footer Section Start -->
-<div id="contact" style="padding: 40px 20px; background-color: #0b4d26; color: white; text-align: center;">
+<!-- Contact Section Start -->
+<div id="contact" class="contact-section">
     <h2>Contact Us</h2>
-    <p style="margin-top: 10px;">Get in touch with Helping Hands Job Consultancy for job opportunities.</p>
-    <div style="margin-top: 20px; font-size: 16px; line-height: 1.8;">
+    <p>Get in touch with Helping Hands Job Consultancy for job opportunities.</p>
+    <div class="contact-info">
         <p><strong>Phone / WhatsApp:</strong> +91 9027089371</p>
         <p><strong>Email:</strong> Kreshanaraj94@gmail.com</p>
         <p><strong>Location:</strong> India</p>
     </div>
 </div>
 
-<footer style="background-color: #052613; color: #bbb; text-align: center; padding: 15px; font-size: 14px;">
+<footer class="footer">
     <p>&copy; 2026 Helping Hands Job Consultancy. All rights reserved.</p>
 </footer>
-<!-- Contact & Footer Section End -->
+<!-- Contact Section End -->
 
-		
-		<script src="js/jquery-3.3.1.min.js"></script>
-		<script src="js/jquery.form-validator.min.js"></script>
-		<script src="js/main.js"></script>
-	</body><!-- This templates was made by Colorlib (https://colorlib.com) -->
+<script src="js/jquery-3.3.1.min.js"></script>
+<script src="js/jquery.form-validator.min.js"></script>
+<script src="js/main.js"></script>
+</body>
 </html>
+
