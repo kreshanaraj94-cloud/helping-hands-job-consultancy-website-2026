@@ -226,3 +226,16 @@ button[type="submit"]:hover {
         font-size: 13px;
     }
 }
+/* Card Text & Title Colors Fix */
+.info-card h3, .job-card h3 {
+    color: #0b4d26 !important;
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.info-card p, .job-card p {
+    color: #333333 !important;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
