@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+
+backend:
+  name: github
+  repo: kreshanaraj94-cloud/helping-hands-job-consultancy-website-2026
+  branch: main
+  auth_scope: public_repo
+
+media_folder: uploads
+public_folder: /uploads
+
+collections:
+  - name: news
+    label: समाचार
+    label_singular: खबर
+    folder: news
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    extension: md
+    fields:
+      - { label: खबर का शीर्षक, name: title, widget: string }
+      - { label: प्रकाशित तारीख, name: date, widget: datetime }
+      - label: समाचार श्रेणी
+        name: category
+        widget: select
+        options:
+          - अमरोहा
+          - गजरौला
+          - हसनपुर
+          - धनौरा
+          - उत्तर प्रदेश
+          - राष्ट्रीय
+          - अंतरराष्ट्रीय
+          - रोजगार
+          - वीडियो न्यूज़
+          - फैक्ट चेक
+      - { label: मुख्य फोटो, name: image, widget: image, required: false }
+      - { label: संक्षिप्त विवरण, name: description, widget: text }
+      - { label: पूरी खबर, name: body, widget: markdown }
