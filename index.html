@@ -1,139 +1,310 @@
 <!DOCTYPE html>
-<html>
+<html lang="hi">
 <head>
-    <meta charset="utf-8">
-    <title>Helping Hands Job Consultancy</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="google-site-verification" content="5vjWzLzgc1-6fB5EEJjZ3lzvrr4lPtRQ13hnye1XZJY" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<title>Helping Hands Group | One Stop Solution</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="google-site-verification" content="5vjWzLzgc1-6fB5EEJjZ3lzvrr41PtRQ13hnye1XZJY">
+
+<meta name="description" content="Helping Hands Group - Job Consultancy, Financial Solution, Legal Consultancy, Helping Hands Times and Social Help.">
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f5f7fb;
+  color: #222;
+  line-height: 1.6;
+}
+
+header {
+  background: #123e70;
+  color: white;
+  text-align: center;
+  padding: 24px 12px;
+}
+
+header h1 {
+  font-size: 29px;
+}
+
+header p {
+  color: #e8edff;
+  font-weight: bold;
+}
+
+nav {
+  background: #092c50;
+  padding: 12px;
+  text-align: center;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin: 7px;
+  font-size: 14px;
+  display: inline-block;
+}
+
+.hero {
+  background: linear-gradient(135deg, #123e70, #168052);
+  color: white;
+  text-align: center;
+  padding: 55px 18px;
+}
+
+.hero h2 {
+  font-size: 30px;
+  margin-bottom: 12px;
+}
+
+.hero p {
+  max-width: 650px;
+  margin: auto;
+}
+
+.btn {
+  display: inline-block;
+  background: #f5c542;
+  color: #17334e;
+  padding: 11px 22px;
+  border-radius: 7px;
+  text-decoration: none;
+  font-weight: bold;
+  margin: 12px 5px;
+}
+
+section {
+  padding: 35px 16px;
+  max-width: 1050px;
+  margin: auto;
+}
+
+section h2 {
+  text-align: center;
+  color: #123e70;
+  margin-bottom: 22px;
+}
+
+.intro {
+  text-align: center;
+  max-width: 750px;
+  margin: auto;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 17px;
+}
+
+.card {
+  background: white;
+  padding: 22px;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px #00000012;
+  border-top: 4px solid #168052;
+}
+
+.card h3 {
+  color: #123e70;
+  margin-bottom: 9px;
+}
+
+.card a {
+  color: #087b50;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.news {
+  border-top-color: #c62828;
+}
+
+.jobs {
+  border-top-color: #e0a900;
+}
+
+.contact {
+  background: #123e70;
+  color: white;
+  max-width: none;
+  text-align: center;
+}
+
+.contact h2 {
+  color: white;
+}
+
+.contact a {
+  color: #ffdf70;
+}
+
+footer {
+  background: #092c50;
+  color: white;
+  text-align: center;
+  padding: 20px;
+  font-size: 13px;
+}
+
+@media(max-width:480px) {
+  header h1 {
+    font-size: 23px;
+  }
+  .hero h2 {
+    font-size: 25px;
+  }
+  nav a {
+    margin: 5px;
+    font-size: 13px;
+  }
+}
+</style>
 </head>
 
 <body>
 
-<!-- Navigation Bar Start -->
-<nav class="navbar">
-    <div class="nav-logo">Helping Hands</div>
-    <ul class="nav-links">
-        <li><a href="#home">Home</a></li>
-        <li><a href="#about">About Us</a></li>
-        <li><a href="#services">Services</a></li>
-        <li><a href="#jobs">Jobs</a></li>
-        <li><a href="#contact">Contact Us</a></li>
-    </ul>
+<header>
+<h1>HELPING HANDS GROUP</h1>
+<p>ONE STOP SOLUTION PLATFORM</p>
+<p>आपकी समस्या, हमारा प्रयास</p>
+</header>
+
+<nav>
+<a href="#home">Home</a>
+<a href="#about">About</a>
+<a href="#services">Services</a>
+<a href="#jobs">Jobs</a>
+<a href="#news">News</a>
+<a href="#contact">Contact</a>
 </nav>
-<!-- Navigation Bar End -->
 
-<!-- Main Registration Section Start -->
-<div class="wrapper" id="home">
-    <div class="inner">
-        <div class="image-holder">
-            <img src="banner.jpg" alt="Banner" style="width:100%;">
-            <img src="logo.png" alt="Helping Hands Logo" width="180">
-        </div>
-        <form action="https://formspree.io/f/xeajrgbq" method="POST" class="form-inner">
-            <div class="form-header">
-                <h3>Sign Up</h3>
-                <img src="sign-up.png" alt="" class="sign-up-icon">
-            </div>
-            <div class="form-group">
-                <label for="">Username:</label>
-                <input type="text" name="username" class="form-control" data-validation="length alphanumeric" data-validation-length="3-12" required>
-            </div>
-            <div class="form-group">
-                <label for="">E-mail:</label>
-                <input type="text" name="email" class="form-control" data-validation="email" required>
-            </div>
-            <div class="form-group">
-                <label for="">Password:</label>
-                <input type="password" name="password" class="form-control" data-validation="length" data-validation-length="min8" required>
-            </div>
-            <button type="submit">Create my account</button>
-            <div class="socials">
-                <p>Sign up with social platforms</p>
-                <a href="#" class="socials-icon"><i class="fa fa-facebook"></i></a>
-                <a href="#" class="socials-icon"><i class="fa fa-instagram"></i></a>
-                <a href="#" class="socials-icon"><i class="fa fa-twitter"></i></a>
-                <a href="#" class="socials-icon"><i class="fa fa-globe"></i></a>
-            </div>
-        </form>
-    </div>
-</div>
-<!-- Main Registration Section End -->
-
-<!-- About Section Start -->
-<div id="about" class="section-container bg-light">
-    <h2>About Us</h2>
-    <p class="section-desc">
-        Helping Hands Job Consultancy is dedicated to bridging the gap between job seekers and top employers. We help candidates find trusted job opportunities across various industries with complete guidance and support.
-    </p>
-</div>
-<!-- About Section End -->
-
-<!-- Services Section Start -->
-<div id="services" class="section-container">
-    <h2>Our Services</h2>
-    <div class="card-grid">
-        <div class="info-card">
-            <h3>Job Placement</h3>
-            <p>Direct placement support in verified companies.</p>
-        </div>
-        <div class="info-card">
-            <h3>Career Guidance</h3>
-            <p>Expert advice to help you choose the right career path.</p>
-        </div>
-        <div class="info-card">
-            <h3>Resume Building</h3>
-            <p>Professional assistance to highlight your strengths.</p>
-        </div>
-    </div>
-</div>
-<!-- Services Section End -->
-
-<!-- Job Openings Section Start -->
-<div id="jobs" class="section-container bg-light">
-    <h2>Current Job Openings</h2>
-    <p class="section-desc">Apply for the latest opportunities tailored for you.</p>
-    
-    <div class="card-grid">
-        <div class="job-card">
-            <h3 class="job-title">Sales Executive</h3>
-            <p><strong>Location:</strong> Moradabad / Noida</p>
-            <p><strong>Salary:</strong> ₹15,000 - ₹20,000 / month</p>
-            <p><strong>Eligibility:</strong> Any Graduate</p>
-            <a href="#home" class="apply-btn">Apply Now</a>
-        </div>
-
-        <div class="job-card">
-            <h3 class="job-title">Back Office Executive</h3>
-            <p><strong>Location:</strong> Work from Home</p>
-            <p><strong>Salary:</strong> ₹12,000 - ₹15,000 / month</p>
-            <p><strong>Eligibility:</strong> 12th Pass / Basic Computer</p>
-            <a href="#home" class="apply-btn">Apply Now</a>
-        </div>
-    </div>
-</div>
-<!-- Job Openings Section End -->
-
-<!-- Contact Section Start -->
-<div id="contact" class="contact-section">
-    <h2>Contact Us</h2>
-    <p>Get in touch with Helping Hands Job Consultancy for job opportunities.</p>
-    <div class="contact-info">
-        <p><strong>Phone / WhatsApp:</strong> +91 9027089371</p>
-        <p><strong>Email:</strong> Kreshanaraj94@gmail.com</p>
-        <p><strong>Location:</strong> India</p>
-    </div>
+<div class="hero" id="home">
+<h2>आपकी हर समस्या के समाधान का एक प्रयास</h2>
+<p>
+रोजगार, फाइनेंस, कानूनी परामर्श, समाचार और सामाजिक सहायता
+के लिए Helping Hands Group से जुड़ें।
+</p>
+<a class="btn" href="#services">हमारी सेवाएं</a>
+<a class="btn" href="https://wa.me/919027089371">WhatsApp संपर्क</a>
 </div>
 
-<footer class="footer">
-    <p>&copy; 2026 Helping Hands Job Consultancy. All rights reserved.</p>
+<section id="about">
+<h2>हमारे बारे में | About Us</h2>
+<p class="intro">
+Helping Hands Group एक MSME/Udyam पंजीकृत उद्यम है।
+हमारा उद्देश्य रोजगार, वित्तीय समाधान, कानूनी परामर्श,
+सही समाचार और सामाजिक सहायता के माध्यम से लोगों तक
+उपयोगी सेवाएं पहुंचाना है।
+<br><br>
+हमारा प्रयास है कि समाज का कोई भी व्यक्ति अपनी समस्या
+के समाधान के लिए हमसे संपर्क कर सके।
+</p>
+</section>
+
+<section id="services">
+<h2>हमारी सेवाएं | Our Services</h2>
+
+<div class="grid">
+
+<div class="card">
+<h3>01. Job Consultancy</h3>
+<p>प्राइवेट कंपनियों में रोजगार, उम्मीदवार पंजीकरण,
+CV सहायता और HR संपर्क।</p>
+<a href="#jobs">नौकरी देखें →</a>
+</div>
+
+<div class="card">
+<h3>02. Financial Solution</h3>
+<p>होम लोन, ग्रामीण एवं शहरी आवास ऋण तथा
+वित्तीय सेवाओं के लिए मार्गदर्शन।</p>
+<a href="#contact">संपर्क करें →</a>
+</div>
+
+<div class="card">
+<h3>03. Legal Consultancy</h3>
+<p>कानूनी जानकारी, दस्तावेज सहायता,
+आवेदन एवं जनसमस्याओं में परामर्श।</p>
+<a href="#contact">कानूनी सहायता →</a>
+</div>
+
+<div class="card news">
+<h3>04. Helping Hands Times</h3>
+<p>अमरोहा, उत्तर प्रदेश, देश और दुनिया की
+ताजा एवं तथ्य-जांच की गई खबरें।</p>
+<a href="#news">न्यूज़ विभाग →</a>
+</div>
+
+<div class="card">
+<h3>05. One Stop Social Solution</h3>
+<p>सामाजिक समस्याओं, जनहित के मुद्दों
+और जरूरतमंद लोगों की सहायता का प्रयास।</p>
+<a href="#contact">समस्या बताएं →</a>
+</div>
+
+</div>
+</section>
+
+<section id="jobs">
+<h2>रोजगार एवं भर्ती | Latest Jobs</h2>
+<div class="card jobs">
+<h3>Private Job Opportunities</h3>
+<p>
+अमरोहा, गजरौला, हसनपुर और धनौरा क्षेत्र की
+प्राइवेट कंपनियों में उपलब्ध नौकरियों की जानकारी
+यहां प्रकाशित की जाएगी।
+</p>
+<p>महिला एवं पुरुष दोनों उम्मीदवार संपर्क कर सकते हैं।</p>
+<a href="https://wa.me/919027089371?text=I%20want%20to%20register%20for%20job">
+नौकरी के लिए संपर्क करें →
+</a>
+</div>
+</section>
+
+<section id="news">
+<h2>Helping Hands Times | समाचार</h2>
+<div class="card news">
+<h3>अमरोहा की ताजा खबरें</h3>
+<p>
+स्थानीय समाचार, प्रशासनिक गतिविधियां,
+रोजगार और जनसमस्याओं से जुड़ी खबरें।
+</p>
+<p>सभी खबरों की पुष्टि और स्रोतों की जांच करना हमारा प्रयास रहेगा।</p>
+<a href="https://facebook.com/HHTNewsLive">
+आधिकारिक Facebook News Page →
+</a>
+</div>
+</section>
+
+<section id="contact" class="contact">
+<h2>Contact Us</h2>
+<p><b>Helping Hands Group</b></p>
+<p>Amroha, Uttar Pradesh, India</p>
+<p>Mobile: +91 9027089371</p>
+<p>Email: kreshanaraj94@gmail.com</p>
+<a class="btn" href="https://wa.me/919027089371">
+WhatsApp पर संपर्क करें
+</a>
+</section>
+
+<footer>
+<p>HELPING HANDS GROUP</p>
+<p>One Stop Solution Platform | सत्यमेव जयते</p>
+<p>© 2026 Helping Hands Group. All Rights Reserved.</p>
+<p>सेवाओं की उपलब्धता और पात्रता संबंधित शर्तों के अधीन है।</p>
 </footer>
-<!-- Contact Section End -->
 
-<script src="js/jquery-3.3.1.min.js"></script>
-<script src="js/jquery.form-validator.min.js"></script>
-<script src="js/main.js"></script>
 </body>
 </html>
 
