@@ -168,8 +168,8 @@ footer a{color:#ffdb58;text-decoration:none}
         image: field("image"),
         description: field("description")
       };
+    
     }));
-
     const valid = articles.filter(item => item && item.title);
     valid.sort((a, b) => new Date(b.date) - new Date(a.date));
     container.replaceChildren();
