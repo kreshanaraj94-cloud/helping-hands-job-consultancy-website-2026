@@ -191,7 +191,12 @@ footer a{color:#ffdb58;text-decoration:none}
       card.appendChild(heading);
 
       const info = document.createElement("p");
-      info.textContent = [item.category, item.date].filter(Boolean).join(" • ");
+      
+
+const dateText = item.date ? new Date(item.date).toLocaleDateString("hi-IN", { day: "numeric", month: "long", year: "numeric" }) : "";
+info.textContent = [item.category, dateText].filter(Boolean).join(" • ");
+
+
       card.appendChild(info);
 
       const description = document.createElement("p");
