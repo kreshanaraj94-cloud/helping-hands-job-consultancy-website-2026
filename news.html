@@ -72,7 +72,7 @@ summary.textContent=description;
 article.appendChild(summary);
 const content=document.createElement("div");
 content.id="body";
-content.textContent=body;
+content.textContent=body.replace(/&#10;/g, "\n");
 article.appendChild(content);
 }catch(error){
 article.textContent="खबर लोड नहीं हो सकी। कृपया बाद में प्रयास करें।";
