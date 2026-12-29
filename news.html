@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>पूरी खबर | HELPING HANDS TIMES</title>
+<style>
+body{margin:0;background:#f4f6fa;color:#222;font-family:Arial,sans-serif;line-height:1.8}
+header{background:#12365d;color:white;text-align:center;padding:22px}
+header h1{margin:0;font-size:25px}
+main{max-width:850px;margin:25px auto;padding:18px;background:white;border-radius:12px}
+img{width:100%;height:auto;border-radius:10px}
+h2{color:#12365d;line-height:1.5}
+.meta{color:#666}
+#body{font-size:18px;white-space:pre-wrap}
+a{color:#12365d}
+</style>
+</head>
+<body>
+<header>
+<h1>HELPING HANDS TIMES</h1>
+<div>सत्यमेव जयते</div>
+</header>
+<main>
+<a href="./">← मुख्य पेज पर वापस जाएँ</a>
+<div id="article">खबर लोड हो रही है...</div>
+</main>
+<script>
+(async function(){
+const article=document.getElementById("article");
+const params=new URLSearchParams(location.search);
+const filename=params.get("file");
+if(!filename){
+article.textContent="खबर का लिंक उपलब्ध नहीं है।";
+return;
+}
+try{
+const url="https://api.github.com/repos/kreshanaraj94-cloud/helping-hands-job-consultancy-website-2026/contents/news/"+encodeURIComponent(filename);
+const response=await fetch(url);
+if(!response.ok) throw new Error("खबर नहीं मिली");
+const data=await response.json();
+const markdown=decodeURIComponent(escape(atob(data.content.replace(/\s/g,""))));
+const parts=markdown.split("---");
+const front=parts.length>2?parts[1]:"";
+const body=parts.length>2?parts.slice(2).join("---").trim():markdown;
+function field(key){
+const match=front.match(new RegExp("^"+key+":\\s*(.*)$","m"));
+return match?match[1].trim().replace(/^["']|["']$/g,""):"";
+}
+const title=field("title");
+const date=field("date");
+const category=field("category");
+const image=field("image");
+const description=field("description");
+article.replaceChildren();
+if(image){
+const img=document.createElement("img");
+img.src=image;
+img.alt=title;
+article.appendChild(img);
+}
+const heading=document.createElement("h2");
+heading.textContent=title;
+article.appendChild(heading);
+const meta=document.createElement("p");
+meta.className="meta";
+meta.textContent=category+" • "+(date?new Date(date).toLocaleDateString("hi-IN"):"");
+article.appendChild(meta);
+const summary=document.createElement("p");
+summary.textContent=description;
+article.appendChild(summary);
+const content=document.createElement("div");
+content.id="body";
+content.textContent=body;
+article.appendChild(content);
+}catch(error){
+article.textContent="खबर लोड नहीं हो सकी। कृपया बाद में प्रयास करें।";
+}
+})();
+</script>
+</body>
+</html>
