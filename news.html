@@ -111,6 +111,14 @@ xBtn.textContent="✖ X (Twitter) पर शेयर करें";
 xBtn.style.cssText="background:#000;color:white;border:0;padding:12px 18px;border-radius:6px;font-size:16px;margin:10px;";
 xBtn.onclick=()=>window.open("https://twitter.com/intent/tweet?url="+encodeURIComponent(window.location.href)+"&text="+encodeURIComponent(document.title),"_blank");
 article.appendChild(xBtn);
+  const instaBtn=document.createElement("button");
+instaBtn.textContent="📸 Instagram पर शेयर करें";
+instaBtn.style.cssText="background:#C13584;color:white;border:0;padding:14px 18px;border-radius:6px;font-size:16px;margin:10px;";
+instaBtn.onclick=()=>{
+ if(navigator.share){navigator.share({title:document.title,url:location.href});}
+ else{navigator.clipboard.writeText(location.href).then(()=>window.open("https://www.instagram.com/","_blank"));}
+};
+article.appendChild(instaBtn);
 
 
 
