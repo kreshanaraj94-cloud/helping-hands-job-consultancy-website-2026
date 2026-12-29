@@ -166,8 +166,10 @@ footer a{color:#ffdb58;text-decoration:none}
         date: field("date"),
         category: field("category"),
         image: field("image"),
-        description: field("description")
-      };
+        
+description: field("description"),
+fileName: file.name
+    };
     
     }));
     const valid = articles.filter(item => item && item.title);
@@ -177,6 +179,11 @@ footer a{color:#ffdb58;text-decoration:none}
     valid.forEach(item => {
       const card = document.createElement("div");
       card.className = "card news";
+
+card.style.cursor = "pointer";
+card.addEventListener("click", () => {
+  window.location.href = "news.html?file=" + encodeURIComponent(item.fileName);
+});
 
       if (item.image) {
         const img = document.createElement("img");
