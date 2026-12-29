@@ -96,7 +96,11 @@ copyBtn.textContent="📋 पूरी खबर कॉपी करें";
 copyBtn.style.cssText="background:#12365d;color:white;padding:12px 20px;border:0;border-radius:6px;font-size:16px;margin-top:15px;";
 copyBtn.onclick=()=>navigator.clipboard.writeText(title+"\n\n"+body+"\n\n"+location.href).then(()=>alert("पूरी खबर कॉपी हो गई!"));
 article.appendChild(copyBtn);
-
+const waBtn=document.createElement("button");
+waBtn.textContent="🟢 WhatsApp पर शेयर करें";
+waBtn.style.cssText="background:#128C7E;color:white;padding:12px 20px;border:0;border-radius:6px;font-size:16px;margin:10px;";
+waBtn.onclick=()=>window.open("https://wa.me/?text="+encodeURIComponent(title+"\n\n"+location.href),"_blank");
+article.appendChild(waBtn);
 
 
 
