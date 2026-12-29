@@ -67,9 +67,9 @@ const meta=document.createElement("p");
 meta.className="meta";
 meta.textContent=category+" • "+(date?new Date(date).toLocaleDateString("hi-IN"):"");
 article.appendChild(meta);
-const summary=document.createElement("p");
-summary.textContent=description;
-article.appendChild(summary);
+
+
+
 const content=document.createElement("div");
 content.id="body";
 content.textContent=body.replace(/&#10;/g, "\n");
