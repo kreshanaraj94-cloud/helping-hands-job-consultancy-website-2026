@@ -7,7 +7,7 @@ backend:
   auth_scope: public_repo
 
 media_folder: uploads
-public_folder: /uploads
+public_folder: /helping-hands-job-consultancy-website-2026/uploads
 
 collections:
   - name: news
