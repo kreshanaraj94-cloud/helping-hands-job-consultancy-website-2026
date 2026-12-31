@@ -100,6 +100,29 @@ try{document.execCommand('copy');alert('समाचार कॉपी हो �
 catch(e){alert('कॉपी नहीं हुआ। कृपया टेक्स्ट चुनकर कॉपी करें।');}
 area.remove();
 }
+  
+function suggestHeadlines() {
+  const topic = document.getElementById('topic').value.trim();
+  const place = document.getElementById('place').value.trim();
+
+  if (!topic) {
+    alert('पहले खबर का विषय लिखें।');
+    return;
+  }
+
+  const location = place ? ' (' + place + ')' : '';
+
+  const headlines = [
+    'बड़ी खबर: ' + topic + location,
+    topic + location + ' को लेकर लोगों में चर्चा',
+    'स्थानीय मुद्दा: ' + topic + location + ' पर ध्यान देने की जरूरत'
+  ];
+
+  document.getElementById('output').textContent =
+    'हेडलाइन के तीन सुझाव:\n\n' +
+    headlines.map((h, i) => (i + 1) + '. ' + h).join('\n\n');
+}
+
 function clearForm(){
 ['place','topic','date','details','source'].forEach(id=>document.getElementById(id).value='');
 document.getElementById('status').selectedIndex=0;
