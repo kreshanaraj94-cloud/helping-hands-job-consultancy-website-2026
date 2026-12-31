@@ -94,34 +94,59 @@ decodedBody.split(/\n\s*\n/).forEach(block=>{
 });
 
 article.appendChild(content);
-const copyBtn=document.createElement("button");
-copyBtn.textContent="📋 पूरी खबर कॉपी करें";
-copyBtn.style.cssText="background:#12365d;color:white;padding:12px 20px;border:0;border-radius:6px;font-size:16px;margin-top:15px;";
-copyBtn.onclick=()=>navigator.clipboard.writeText(title+"\n\n"+decodedBody+"\n\n"+location.href).then(()=>alert("पूरी खबर कॉपी हो गई!"));
-article.appendChild(copyBtn);
-const waBtn=document.createElement("button");
-waBtn.textContent="🟢 WhatsApp पर शेयर करें";
-waBtn.style.cssText="background:#128C7E;color:white;padding:12px 20px;border:0;border-radius:6px;font-size:16px;margin:10px;";
-waBtn.onclick=()=>window.open("https://wa.me/?text="+encodeURIComponent(title+"\n\n"+location.href),"_blank");
-article.appendChild(waBtn);
-const fbBtn=document.createElement("button");
-fbBtn.textContent="🔵 Facebook पर शेयर करें";
-fbBtn.style.cssText="background:#1877F2;color:white;border:0;padding:12px 18px;border-radius:6px;font-size:16px;margin:10px;";
-fbBtn.onclick=()=>window.open("https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(window.location.href),"_blank");
-article.appendChild(fbBtn);
-const xBtn=document.createElement("button");
-xBtn.textContent="✖ X (Twitter) पर शेयर करें";
-xBtn.style.cssText="background:#000;color:white;border:0;padding:12px 18px;border-radius:6px;font-size:16px;margin:10px;";
-xBtn.onclick=()=>window.open("https://twitter.com/intent/tweet?url="+encodeURIComponent(window.location.href)+"&text="+encodeURIComponent(document.title),"_blank");
-article.appendChild(xBtn);
-  const instaBtn=document.createElement("button");
-instaBtn.textContent="📸 Instagram पर शेयर करें";
-instaBtn.style.cssText="background:#C13584;color:white;border:0;padding:14px 18px;border-radius:6px;font-size:16px;margin:10px;";
-instaBtn.onclick=()=>{
- if(navigator.share){navigator.share({title:document.title,url:location.href});}
- else{navigator.clipboard.writeText(location.href).then(()=>window.open("https://www.instagram.com/","_blank"));}
-};
-article.appendChild(instaBtn);
+
+
+function addShareButton(label, color, action) {
+  const btn = document.createElement("button");
+  btn.textContent = label;
+  btn.style.cssText = `
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    width:100%;
+    max-width:360px;
+    min-height:54px;
+    margin:12px auto;
+    padding:14px 18px;
+    background:${color};
+    color:white;
+    border:0;
+    border-radius:12px;
+    font-size:17px;
+    font-weight:600;
+    cursor:pointer;
+    box-sizing:border-box;
+    box-shadow:0 4px 10px rgba(0,0,0,.18);
+  `;
+  btn.onclick = action;
+  article.appendChild(btn);
+}
+
+addShareButton("📋 पूरी खबर कॉपी करें", "#173B63", () => {
+  navigator.clipboard.writeText(decodedBody);
+});
+
+addShareButton("🟢 WhatsApp पर शेयर करें", "#128C7E", () => {
+  window.open("https://wa.me/?text=" +
+    encodeURIComponent(title + "\n\n" + decodedBody), "_blank");
+});
+
+addShareButton("🔵 Facebook पर शेयर करें", "#1877F2", () => {
+  window.open("https://www.facebook.com/sharer/sharer.php?u=" +
+    encodeURIComponent(window.location.href), "_blank");
+});
+
+addShareButton("𝕏 X (Twitter) पर शेयर करें", "#111111", () => {
+  window.open("https://twitter.com/intent/tweet?text=" +
+    encodeURIComponent(title) + "&url=" +
+    encodeURIComponent(window.location.href), "_blank");
+});
+
+addShareButton("📸 Instagram पर शेयर करें", "#C13584", () => {
+  navigator.clipboard.writeText(window.location.href).then(() => {
+    alert("लिंक कॉपी हो गया। अब Instagram पर शेयर करें।");
+  });
+});
 
 
 
