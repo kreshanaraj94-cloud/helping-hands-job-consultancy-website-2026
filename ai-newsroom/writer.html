@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HHT AI News Writer</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f5fa;color:#17243a;font-family:Arial,sans-serif;line-height:1.7}
+header{background:linear-gradient(120deg,#101c32,#20528b);color:white;padding:24px 18px}
+header small{letter-spacing:2px;font-weight:bold}
+header h1{margin:10px 0 4px;font-size:25px}
+header p{margin:0;color:#dce8f7}
+main{max-width:760px;margin:22px auto;padding:0 15px}
+.panel{background:white;border:1px solid #e2e8f0;border-radius:16px;padding:18px;box-shadow:0 4px 16px #17243a0b}
+label{display:block;font-weight:bold;margin:15px 0 6px}
+input,textarea,select{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:9px;font:inherit;background:white;color:#17243a}
+textarea{min-height:110px;resize:vertical}
+button{border:0;border-radius:10px;padding:12px 16px;font-size:15px;font-weight:bold;cursor:pointer}
+.primary{background:#174b80;color:white;width:100%;margin-top:18px}
+.secondary{background:#e9f0f8;color:#174b80}
+#output{white-space:pre-wrap;min-height:150px;background:#f8fafc;border:1px solid #dbe3ed;border-radius:10px;padding:14px;margin-top:12px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.note{font-size:13px;color:#6b7280;margin-top:14px}
+footer{text-align:center;color:#64748b;padding:25px;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+<small>HHT NEWS LIVE</small>
+<h1>✍️ AI News Writer</h1>
+<p>तथ्यों से समाचार ड्राफ्ट तक — संपादकीय सहायता</p>
+</header>
+<main>
+<div class="panel">
+<h2>समाचार की जानकारी भरें</h2>
+<label for="place">स्थान</label>
+<input id="place" placeholder="जैसे: अमरोहा, उत्तर प्रदेश">
+<label for="topic">खबर का विषय / हेडलाइन</label>
+<input id="topic" placeholder="खबर किस बारे में है?">
+<label for="date">घटना की तारीख</label>
+<input id="date" type="date">
+<label for="details">घटना का पूरा विवरण</label>
+<textarea id="details" placeholder="क्या हुआ, कहाँ हुआ, किससे संबंधित है? केवल पुष्ट जानकारी लिखें।"></textarea>
+<label for="source">जानकारी का स्रोत</label>
+<input id="source" placeholder="जैसे: पुलिस प्रेस नोट, अधिकारी का बयान">
+<label for="status">पुष्टि की स्थिति</label>
+<select id="status">
+<option value="प्रारंभिक जानकारी — स्वतंत्र पुष्टि बाकी है">प्रारंभिक जानकारी — पुष्टि बाकी है</option>
+<option value="स्रोत से प्राप्त जानकारी — अतिरिक्त पुष्टि आवश्यक">स्रोत से प्राप्त — अतिरिक्त पुष्टि आवश्यक</option>
+<option value="संबंधित आधिकारिक स्रोत से पुष्टि की गई">आधिकारिक स्रोत से पुष्टि की गई</option>
+</select>
+<button class="primary" onclick="makeDraft()">समाचार ड्राफ्ट तैयार करें</button>
+<p class="note">यह फिलहाल आपके दिए तथ्यों से ड्राफ्ट तैयार करने वाला टूल है, लाइव AI सेवा नहीं।</p>
+</div>
+<div class="panel" style="margin-top:18px">
+<h2>📰 समाचार ड्राफ्ट</h2>
+<div id="output">आपकी तैयार खबर यहाँ दिखाई देगी।</div>
+<div class="actions">
+<button class="secondary" onclick="copyDraft()">📋 खबर कॉपी करें</button>
+<button class="secondary" onclick="clearForm()">नया ड्राफ्ट</button>
+</div>
+<p class="note">प्रकाशन से पहले नाम, तारीख, आरोप, आँकड़े और स्रोत की मानवीय संपादकीय जाँच अनिवार्य है।</p>
+</div>
+</main>
+<footer>HHT News Live · HHT AI Newsroom · सत्यमेव जयते</footer>
+<script>
+function makeDraft(){
+const place=document.getElementById('place').value.trim();
+const topic=document.getElementById('topic').value.trim();
+const date=document.getElementById('date').value;
+const details=document.getElementById('details').value.trim();
+const source=document.getElementById('source').value.trim();
+const status=document.getElementById('status').value;
+if(!place||!topic||!details){
+alert('कृपया स्थान, खबर का विषय और घटना का विवरण भरें।');
+return;
+}
+const formattedDate=date?new Date(date+'T00:00:00').toLocaleDateString('hi-IN'):'तारीख उपलब्ध नहीं';
+const draft='📰 HHT NEWS LIVE\n\n'+topic+'\n\nस्थान: '+place+'\nतारीख: '+formattedDate+'\n\n'+details+'\n\nपुष्टि की स्थिति: '+status+(source?'\nस्रोत: '+source:'')+'\n\nरिपोर्ट: HHT News Live | '+place+'\n\nनोट: प्रकाशन से पहले संबंधित पक्ष का बयान और उपलब्ध तथ्यों की संपादकीय जाँच करें।';
+document.getElementById('output').textContent=draft;
+}
+function copyDraft(){
+const output=document.getElementById('output');
+const text=output.textContent;
+if(text==='आपकी तैयार खबर यहाँ दिखाई देगी।'){
+alert('पहले समाचार ड्राफ्ट तैयार करें।');
+return;
+}
+if(navigator.clipboard&&navigator.clipboard.writeText){
+navigator.clipboard.writeText(text).then(()=>alert('समाचार कॉपी हो गया।')).catch(()=>fallbackCopy(text));
+}else{fallbackCopy(text);}
+}
+function fallbackCopy(text){
+const area=document.createElement('textarea');
+area.value=text;
+document.body.appendChild(area);
+area.select();
+try{document.execCommand('copy');alert('समाचार कॉपी हो गया।');}
+catch(e){alert('कॉपी नहीं हुआ। कृपया टेक्स्ट चुनकर कॉपी करें।');}
+area.remove();
+}
+function clearForm(){
+['place','topic','date','details','source'].forEach(id=>document.getElementById(id).value='');
+document.getElementById('status').selectedIndex=0;
+document.getElementById('output').textContent='आपकी तैयार खबर यहाँ दिखाई देगी।';
+}
+</script>
+</body>
+</html>
