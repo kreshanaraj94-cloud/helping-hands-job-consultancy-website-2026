@@ -97,6 +97,7 @@ article.appendChild(content);
 
 
 
+
 const shareGrid = document.createElement("div");
 
 shareGrid.style.cssText =
@@ -105,7 +106,6 @@ shareGrid.style.cssText =
 
 function addShareButton(icon, label, color, action) {
   const btn = document.createElement("button");
-
   btn.type = "button";
   btn.style.cssText =
     "display:flex;flex-direction:column;align-items:center;" +
@@ -116,7 +116,7 @@ function addShareButton(icon, label, color, action) {
     "font-size:13px;font-weight:600;cursor:pointer;";
 
   const logo = document.createElement("span");
-  logo.textContent = icon;
+  logo.innerHTML = icon;
   logo.style.cssText =
     "display:flex;align-items:center;justify-content:center;" +
     "width:42px;height:42px;border-radius:50%;" +
@@ -125,11 +125,9 @@ function addShareButton(icon, label, color, action) {
 
   const name = document.createElement("span");
   name.textContent = label;
-
   btn.appendChild(logo);
   btn.appendChild(name);
   btn.onclick = action;
-
   shareGrid.appendChild(btn);
 }
 
@@ -139,10 +137,13 @@ addShareButton("📋", "Copy News", "#173B63", () => {
     .catch(() => alert("कॉपी नहीं हो पाई।"));
 });
 
-addShareButton("☎", "WhatsApp", "#25D366", () => {
-  window.open("https://wa.me/?text=" +
-    encodeURIComponent(title + "\n\n" + decodedBody), "_blank");
-});
+addShareButton(
+  '<img src="https://cdn.simpleicons.org/whatsapp/FFFFFF" width="25" height="25" alt="WhatsApp">',
+  "WhatsApp", "#25D366", () => {
+    window.open("https://wa.me/?text=" +
+      encodeURIComponent(title + "\n\n" + decodedBody), "_blank");
+  }
+);
 
 addShareButton("f", "Facebook", "#1877F2", () => {
   window.open("https://www.facebook.com/sharer/sharer.php?u=" +
@@ -155,12 +156,16 @@ addShareButton("𝕏", "X / Twitter", "#111111", () => {
     encodeURIComponent(window.location.href), "_blank");
 });
 
-addShareButton("◎", "Instagram", "#C13584", () => {
-  navigator.clipboard.writeText(window.location.href)
-    .then(() => alert("लिंक कॉपी हो गया। Instagram पर शेयर करें।"));
-});
+addShareButton(
+  '<img src="https://cdn.simpleicons.org/instagram/FFFFFF" width="25" height="25" alt="Instagram">',
+  "Instagram", "#C13584", () => {
+    navigator.clipboard.writeText(window.location.href)
+      .then(() => alert("लिंक कॉपी हो गया। Instagram पर शेयर करें।"));
+  }
+);
 
 article.appendChild(shareGrid);
+
 
 
 
