@@ -45,6 +45,9 @@ const markdown=decodeURIComponent(escape(atob(data.content.replace(/\s/g,""))));
 const parts=markdown.split("---");
 const front=parts.length>2?parts[1]:"";
 const body=parts.length>2?parts.slice(2).join("---").trim():markdown;
+  const decodeBox=document.createElement("textarea");
+decodeBox.innerHTML=body;
+const decodedBody=decodeBox.value;
 function field(key){
 const match=front.match(new RegExp("^"+key+":\\s*(.*)$","m"));
 return match?match[1].trim().replace(/^["']|["']$/g,""):"";
@@ -75,7 +78,7 @@ article.appendChild(meta);
 const content=document.createElement("div");
 content.id="body";
 
-body.split(/\n\s*\n/).forEach(block=>{
+decodedBody.split(/\n\s*\n/).forEach(block=>{
   const t=block.trim();
   if(!t) return;
 
@@ -94,7 +97,7 @@ article.appendChild(content);
 const copyBtn=document.createElement("button");
 copyBtn.textContent="📋 पूरी खबर कॉपी करें";
 copyBtn.style.cssText="background:#12365d;color:white;padding:12px 20px;border:0;border-radius:6px;font-size:16px;margin-top:15px;";
-copyBtn.onclick=()=>navigator.clipboard.writeText(title+"\n\n"+body+"\n\n"+location.href).then(()=>alert("पूरी खबर कॉपी हो गई!"));
+copyBtn.onclick=()=>navigator.clipboard.writeText(title+"\n\n"+decodedBody+"\n\n"+location.href).then(()=>alert("पूरी खबर कॉपी हो गई!"));
 article.appendChild(copyBtn);
 const waBtn=document.createElement("button");
 waBtn.textContent="🟢 WhatsApp पर शेयर करें";
