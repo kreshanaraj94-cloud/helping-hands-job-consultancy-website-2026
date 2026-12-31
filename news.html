@@ -96,57 +96,72 @@ decodedBody.split(/\n\s*\n/).forEach(block=>{
 article.appendChild(content);
 
 
-function addShareButton(label, color, action) {
+
+const shareGrid = document.createElement("div");
+
+shareGrid.style.cssText =
+  "display:grid;grid-template-columns:repeat(3,minmax(0,1fr));" +
+  "gap:12px;margin:22px 0;padding:12px 0;width:100%;";
+
+function addShareButton(icon, label, color, action) {
   const btn = document.createElement("button");
-  btn.textContent = label;
-  btn.style.cssText = `
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    width:100%;
-    max-width:360px;
-    min-height:54px;
-    margin:12px auto;
-    padding:14px 18px;
-    background:${color};
-    color:white;
-    border:0;
-    border-radius:12px;
-    font-size:17px;
-    font-weight:600;
-    cursor:pointer;
-    box-sizing:border-box;
-    box-shadow:0 4px 10px rgba(0,0,0,.18);
-  `;
+
+  btn.type = "button";
+  btn.style.cssText =
+    "display:flex;flex-direction:column;align-items:center;" +
+    "justify-content:center;gap:9px;min-height:100px;width:100%;" +
+    "padding:12px 4px;background:#fff;color:#222;" +
+    "border:1px solid #e2e6eb;border-radius:14px;" +
+    "box-shadow:0 3px 9px rgba(0,0,0,.09);" +
+    "font-size:13px;font-weight:600;cursor:pointer;";
+
+  const logo = document.createElement("span");
+  logo.textContent = icon;
+  logo.style.cssText =
+    "display:flex;align-items:center;justify-content:center;" +
+    "width:42px;height:42px;border-radius:50%;" +
+    "background:" + color + ";color:white;" +
+    "font-size:25px;font-weight:bold;";
+
+  const name = document.createElement("span");
+  name.textContent = label;
+
+  btn.appendChild(logo);
+  btn.appendChild(name);
   btn.onclick = action;
-  article.appendChild(btn);
+
+  shareGrid.appendChild(btn);
 }
 
-addShareButton("📋 पूरी खबर कॉपी करें", "#173B63", () => {
-  navigator.clipboard.writeText(decodedBody);
+addShareButton("📋", "Copy News", "#173B63", () => {
+  navigator.clipboard.writeText(title + "\n\n" + decodedBody)
+    .then(() => alert("पूरी खबर कॉपी हो गई।"))
+    .catch(() => alert("कॉपी नहीं हो पाई।"));
 });
 
-addShareButton("🟢 WhatsApp पर शेयर करें", "#128C7E", () => {
+addShareButton("☎", "WhatsApp", "#25D366", () => {
   window.open("https://wa.me/?text=" +
     encodeURIComponent(title + "\n\n" + decodedBody), "_blank");
 });
 
-addShareButton("🔵 Facebook पर शेयर करें", "#1877F2", () => {
+addShareButton("f", "Facebook", "#1877F2", () => {
   window.open("https://www.facebook.com/sharer/sharer.php?u=" +
     encodeURIComponent(window.location.href), "_blank");
 });
 
-addShareButton("𝕏 X (Twitter) पर शेयर करें", "#111111", () => {
+addShareButton("𝕏", "X / Twitter", "#111111", () => {
   window.open("https://twitter.com/intent/tweet?text=" +
     encodeURIComponent(title) + "&url=" +
     encodeURIComponent(window.location.href), "_blank");
 });
 
-addShareButton("📸 Instagram पर शेयर करें", "#C13584", () => {
-  navigator.clipboard.writeText(window.location.href).then(() => {
-    alert("लिंक कॉपी हो गया। अब Instagram पर शेयर करें।");
-  });
+addShareButton("◎", "Instagram", "#C13584", () => {
+  navigator.clipboard.writeText(window.location.href)
+    .then(() => alert("लिंक कॉपी हो गया। Instagram पर शेयर करें।"));
 });
+
+article.appendChild(shareGrid);
+
 
 
 
