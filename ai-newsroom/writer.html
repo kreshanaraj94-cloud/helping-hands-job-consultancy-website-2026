@@ -85,6 +85,17 @@ button:disabled{opacity:.6;cursor:wait}
   <label for="source">जानकारी का स्रोत</label>
   <input id="source"
    placeholder="जैसे: पुलिस प्रेस नोट, अधिकारी का बयान">
+  
+<label for="newsPhoto">मुख्य फोटो चुनें</label>
+<input id="newsPhoto" type="file" accept="image/*">
+
+<div id="photoPreviewWrap" style="display:none;margin-top:12px;padding:12px;border:1px solid #dbe3ed;border-radius:10px;background:#f8fafc">
+  <img id="photoPreview" alt="चुनी गई खबर की फोटो" style="display:block;width:100%;max-height:320px;object-fit:contain;border-radius:8px">
+  <p id="photoName" class="note"></p>
+  <button class="secondary" type="button" onclick="clearPhoto()">फोटो हटाएँ</button>
+</div>
+<p class="note">फोटो चुनकर उसका प्रीव्यू देखें।</p>
+
 
   <label for="status">पुष्टि की स्थिति</label>
   <select id="status">
@@ -288,7 +299,54 @@ async function copyText(id){
  }
 }
 
+ 
+function clearPhoto(){
+  const input=document.getElementById("newsPhoto");
+  const preview=document.getElementById("photoPreview");
+
+  if(preview.dataset.url){
+    URL.revokeObjectURL(preview.dataset.url);
+  }
+
+  input.value="";
+  preview.removeAttribute("src");
+  delete preview.dataset.url;
+
+  document.getElementById("photoPreviewWrap").style.display="none";
+  document.getElementById("photoName").textContent="";
+}
+
+document.getElementById("newsPhoto").addEventListener("change",function(){
+  const file=this.files && this.files[0];
+
+  if(!file){
+    clearPhoto();
+    return;
+  }
+
+  if(!file.type.startsWith("image/")){
+    alert("कृपया फोटो चुनें।");
+    clearPhoto();
+    return;
+  }
+
+  const preview=document.getElementById("photoPreview");
+
+  if(preview.dataset.url){
+    URL.revokeObjectURL(preview.dataset.url);
+  }
+
+  const url=URL.createObjectURL(file);
+  preview.src=url;
+  preview.dataset.url=url;
+
+  document.getElementById("photoName").textContent="चुनी गई फोटो: "+file.name;
+  document.getElementById("photoPreviewWrap").style.display="block";
+});
+
+ 
 function clearForm(){
+ clearPhoto();
  ["place","topic","date","details","source"].forEach(id=>{
   document.getElementById(id).value="";
  });
