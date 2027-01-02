@@ -3,160 +3,474 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>HHT News Live - AI News Writer</title>
+<meta name="theme-color" content="#10243a">
+<title>HHT News Live | Advanced AI News Writer</title>
 <style>
+:root{--navy:#10243a;--blue:#1769aa;--gold:#f5b629;--bg:#f3f6fa;--text:#172536;--muted:#66758a;--border:#dce3eb;--green:#16834a;--red:#c0392b}
 *{box-sizing:border-box}
-body{margin:0;background:#f1f4f9;color:#17243a;font-family:Arial,"Noto Sans Devanagari",sans-serif;line-height:1.7}
-header{background:linear-gradient(120deg,#101c32,#20528b);color:#fff;padding:22px 16px;text-align:center}
-header small{letter-spacing:2px;font-weight:bold}
-header h1{margin:5px;font-size:25px}
-header p{margin:0;color:#dce8f7}
-main{max-width:850px;margin:20px auto;padding:0 12px}
-.panel,.result-card{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:16px;margin-bottom:18px}
-h2{font-size:21px;margin:0 0 16px}
-label{display:block;font-weight:bold;margin:14px 0 6px}
-input,textarea,select{width:100%;padding:13px;border:1px solid #cbd5e1;border-radius:9px;font:inherit}
-textarea{min-height:125px}
-button{border:0;border-radius:10px;padding:13px 16px;font-size:15px;font-weight:bold;cursor:pointer}
-.primary{background:#174b80;color:white;width:100%;margin-top:18px}
-.secondary{background:#e9f0f8;color:#174b80}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
-.result-body{white-space:pre-wrap;overflow-wrap:anywhere;background:#f8fafc;border:1px solid #dbe3ed;border-radius:10px;padding:14px}
-.note{font-size:13px;color:#68758a}
-.status{font-size:14px;color:#174b80}
-footer{text-align:center;color:#64748b;padding:25px;font-size:13px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,"Noto Sans Devanagari",sans-serif;line-height:1.6}
+header{background:linear-gradient(120deg,#10243a,#174d75);color:white;padding:20px 15px;text-align:center;border-bottom:5px solid var(--gold)}
+header h1{margin:0;font-size:25px}
+header p{margin:4px 0 0;color:#e5edf5}
+.container{max-width:1050px;margin:18px auto;padding:0 12px}
+.panel{background:#fff;border:1px solid var(--border);border-radius:13px;padding:17px;margin-bottom:16px;box-shadow:0 3px 14px #152b3d0b}
+h2{font-size:19px;margin:0 0 14px;color:var(--navy)}
+h3{font-size:16px;margin:0 0 8px;color:var(--navy)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field{margin-bottom:12px}
+label{display:block;font-weight:700;font-size:14px;margin-bottom:5px}
+input,textarea,select{width:100%;border:1px solid #cbd5e1;border-radius:8px;padding:11px;font:inherit;font-size:15px;background:white;color:var(--text)}
+textarea{min-height:95px;resize:vertical}
+button{border:0;border-radius:8px;padding:11px 15px;font-weight:700;font-size:14px;cursor:pointer;background:var(--blue);color:#fff}
+button:disabled{opacity:.55;cursor:not-allowed}
+.btn-gold{background:var(--gold);color:#172536}
+.btn-green{background:var(--green)}
+.btn-dark{background:var(--navy)}
+.btn-light{background:#e8eef5;color:var(--navy)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.status{padding:10px 12px;border-radius:8px;background:#eef4fa;margin-top:12px;font-size:14px}
+.status.error{background:#fff0ef;color:#a12b21}
+.status.success{background:#eaf8ef;color:#17683b}
+.output-item{border:1px solid var(--border);border-radius:10px;padding:13px;margin:12px 0;background:#fff}
+.output-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.output-head h3{margin:0}
+.output-text{white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px}
+.copy-btn{padding:7px 10px;font-size:12px;background:#e8eef5;color:#17324d;flex-shrink:0}
+#photoPreview{display:none;max-width:100%;max-height:260px;border-radius:8px;margin-top:10px}
+.small{font-size:12px;color:var(--muted)}
+footer{text-align:center;padding:20px;color:var(--muted);font-size:13px}
+.spinner{display:inline-block;width:15px;height:15px;border:2px solid #ffffff70;border-top-color:white;border-radius:50%;animation:spin .8s linear infinite;vertical-align:middle;margin-right:6px}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:650px){.grid{grid-template-columns:1fr}header h1{font-size:21px}.panel{padding:13px}.actions button{flex:1 1 auto}}
+@media print{header{background:#fff;color:#000;border-bottom:2px solid #000}.actions,.copy-btn,.field{display:none}.panel{box-shadow:none}}
 </style>
 </head>
 <body>
+
 <header>
-<small>HHT NEWS LIVE</small>
-<h1>🤖 AI News Writer</h1>
-<p>समाचार ड्राफ्ट तैयार करें — संपादकीय सहायता</p>
+<h1>HHT NEWS LIVE</h1>
+<p>ADVANCED AI NEWS WRITER | सत्यमेव जयते</p>
+<p class="small" style="color:#dce8f2">Amroha • Uttar Pradesh • India</p>
 </header>
-<main>
+
+<main class="container">
 <section class="panel">
 <h2>📰 समाचार की जानकारी भरें</h2>
-<label>स्थान / क्षेत्र</label>
-<input id="place" value="अमरोहा, उत्तर प्रदेश">
-<label>खबर का विषय / हेडलाइन</label>
-<input id="topic" placeholder="खबर किस बारे में है?">
-<button class="secondary" onclick="suggestHeadlines()">💡 हेडलाइन सुझाव दें</button>
-<label>घटना की तारीख</label>
+
+<div class="grid">
+<div class="field">
+<label for="place">स्थान / जिला *</label>
+<input id="place" value="अमरोहा, उत्तर प्रदेश" placeholder="जैसे अमरोहा">
+</div>
+<div class="field">
+<label for="date">समाचार की तारीख</label>
 <input id="date" type="date">
-<label>घटना का पूरा विवरण</label>
-<textarea id="details" placeholder="घटना का पूरा विवरण लिखें"></textarea>
-<label>जानकारी का स्रोत / स्रोत लिंक</label>
-<input id="source" placeholder="अखबार, प्रेस नोट या URL">
-<label>पुष्टि की स्थिति</label>
-<select id="status">
-<option>प्रारंभिक जानकारी — पुष्टि बाकी है</option>
-<option>स्रोत से प्राप्त जानकारी — अतिरिक्त पुष्टि आवश्यक</option>
-<option>संबंधित आधिकारिक स्रोत से पुष्टि की गई</option>
+</div>
+</div>
+
+<div class="field">
+<label for="topic">समाचार का विषय / शीर्षक *</label>
+<input id="topic" placeholder="समाचार किस विषय पर है?">
+</div>
+
+<div class="field">
+<label for="details">घटना या समाचार का पूरा विवरण *</label>
+<textarea id="details" rows="6" placeholder="क्या हुआ, कहाँ हुआ, किससे संबंधित है? उपलब्ध जानकारी विस्तार से लिखें।"></textarea>
+</div>
+
+<div class="grid">
+<div class="field">
+<label for="source">जानकारी का स्रोत</label>
+<input id="source" placeholder="जैसे पुलिस, विभाग, प्रत्यक्षदर्शी">
+</div>
+<div class="field">
+<label for="confirmation">पुष्टि की स्थिति</label>
+<select id="confirmation">
+<option value="पुष्टि की स्थिति स्पष्ट नहीं है; अपुष्ट बात को तथ्य के रूप में न लिखें।">पुष्टि नहीं हुई</option>
+<option value="प्राप्त जानकारी की पुष्टि की गई है।">पुष्टि की गई</option>
+<option value="संबंधित अधिकारी या विभाग का आधिकारिक बयान उपलब्ध है।">आधिकारिक बयान उपलब्ध</option>
 </select>
-<button class="primary" id="generate" onclick="makeDraft()">✨ Gemini AI से समाचार तैयार करें</button>
-<div id="statusMessage" class="status"></div>
-<p class="note">प्रकाशन से पहले तथ्य सत्यापन अनिवार्य है।</p>
+</div>
+</div>
+
+<div class="field">
+<label for="response">संबंधित पक्ष का जवाब / प्रतिक्रिया</label>
+<textarea id="response" placeholder="यदि जवाब उपलब्ध है तो लिखें, अन्यथा खाली छोड़ें।"></textarea>
+</div>
+
+<div class="grid">
+<div class="field">
+<label for="photoCaption">फोटो का विवरण</label>
+<input id="photoCaption" placeholder="फोटो में क्या दिखाई दे रहा है?">
+</div>
+<div class="field">
+<label for="photoCredit">फोटो स्रोत / क्रेडिट</label>
+<input id="photoCredit" placeholder="फोटो किसने उपलब्ध कराई?">
+</div>
+</div>
+
+<div class="field">
+<label for="photo">फोटो का प्रीव्यू (वैकल्पिक)</label>
+<input id="photo" type="file" accept="image/*">
+<img id="photoPreview" alt="चुनी गई फोटो का प्रीव्यू">
+<p class="small">फोटो यहाँ केवल प्रीव्यू होगी; यह AI को अपलोड नहीं होती।</p>
+</div>
+
+<div class="actions">
+<button id="generateBtn" class="btn-gold" onclick="generateNews()">✍️ समाचार तैयार करें</button>
+<button id="headlineBtn" onclick="suggestHeadlines()">हेडलाइन सुझाव</button>
+<button class="btn-light" onclick="saveDraft()">ड्राफ्ट सेव</button>
+<button class="btn-light" onclick="loadDraft()">ड्राफ्ट खोलें</button>
+<button class="btn-light" onclick="clearForm()">फॉर्म साफ करें</button>
+</div>
+
+<div id="status" class="status" role="status">समाचार की जानकारी भरकर समाचार तैयार करें।</div>
 </section>
 
 <section class="panel">
-<h2>📋 तैयार समाचार</h2>
-<div class="result-card"><h3>मुख्य हेडलाइन</h3><div class="result-body" id="headlineOutput">—</div><button class="secondary" onclick="copyText('headlineOutput')">📋 कॉपी करें</button></div>
-<div class="result-card"><h3>उपशीर्षक</h3><div class="result-body" id="subheadOutput">—</div><button class="secondary" onclick="copyText('subheadOutput')">📋 कॉपी करें</button></div>
-<div class="result-card"><h3>समाचार रिपोर्ट</h3><div class="result-body" id="reportOutput">—</div><button class="secondary" onclick="copyText('reportOutput')">📋 खबर कॉपी करें</button></div>
-<div class="result-card"><h3>तथ्य एवं पुष्टि</h3><div class="result-body" id="factOutput">—</div><button class="secondary" onclick="copyText('factOutput')">📋 कॉपी करें</button></div>
-<div class="result-card"><h3>संपादकीय सावधानी</h3><div class="result-body" id="cautionOutput">—</div><button class="secondary" onclick="copyText('cautionOutput')">📋 कॉपी करें</button></div>
-<button class="secondary" onclick="clearForm()">नया ड्राफ्ट</button>
-</section>
-
-<section class="panel">
-<h2>📢 सोशल मीडिया पोस्ट</h2>
-<div class="result-card"><h3>Facebook पोस्ट</h3><div class="result-body" id="facebookOutput">—</div><button class="secondary" onclick="copyText('facebookOutput')">📋 कॉपी करें</button></div>
-<div class="result-card"><h3>WhatsApp पोस्ट</h3><div class="result-body" id="whatsappOutput">—</div><button class="secondary" onclick="copyText('whatsappOutput')">📋 कॉपी करें</button></div>
-<div class="result-card"><h3>X पोस्ट</h3><div class="result-body" id="xOutput">—</div><button class="secondary" onclick="copyText('xOutput')">📋 कॉपी करें</button></div>
+<div class="output-head">
+<h2>📋 तैयार समाचार और सोशल मीडिया सामग्री</h2>
+<button class="btn-light" onclick="copyAll()">सभी कॉपी करें</button>
+</div>
+<div id="results">
+<p class="small">आपका तैयार समाचार यहाँ दिखाई देगा।</p>
+</div>
+<div class="actions">
+<button class="btn-green" onclick="downloadText()">TXT डाउनलोड करें</button>
+<button class="btn-dark" onclick="window.print()">प्रिंट करें</button>
+</div>
 </section>
 </main>
-<footer>HHT News Live · सत्यमेव जयते</footer>
+
+<footer>
+<strong>HHT News Live</strong><br>
+सत्यमेव जयते | Helping Hands Times
+</footer>
+
 <script>
-const API_URL="https://hht-ai-news-api.helpinghandstimes.workers.dev";
-function clean(t){return(t||"").replace(/```/g,"").replace(/^#{1,6}\s*/gm,"").replace(/\*\*(.*?)\*\*/g,"$1").replace(/\[मूल स्रोत लिंक\]/gi,"").trim();}
-async function askAI(prompt){
-const r=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt})});
-let d;try{d=await r.json()}catch(e){throw Error("API का जवाब पढ़ा नहीं जा सका")}
-if(!r.ok||d.error||!d.news)throw Error(d.error||"AI से जवाब नहीं मिला");
-return typeof d.news==="string"?d.news:JSON.stringify(d.news);
-}
-function section(t,label,next){
-const a=t.indexOf(label+":");if(a<0)return"";
-const start=a+label.length+1;
-let end=t.length;
-next.forEach(n=>{const p=t.indexOf(n+":",start);if(p>=0&&p<end)end=p});
-return clean(t.slice(start,end));
-}
-async function makeDraft(){
-const place=document.getElementById("place").value.trim();
-const topic=document.getElementById("topic").value.trim();
-const date=document.getElementById("date").value;
-const details=document.getElementById("details").value.trim();
-const source=document.getElementById("source").value.trim();
-const status=document.getElementById("status").value;
-if(!place||!topic||!details){alert("स्थान, विषय और विवरण भरें");return}
-const btn=document.getElementById("generate"),msg=document.getElementById("statusMessage");
-btn.disabled=true;msg.textContent="Gemini AI समाचार तैयार कर रहा है...";
-const prompt=`आप HHT News Live के हिंदी समाचार संपादक हैं।
-स्थान: ${place}
-विषय: ${topic}
-तारीख: ${date}
-विवरण: ${details}
-स्रोत: ${source||"उपलब्ध नहीं"}
-पुष्टि: ${status}
+"use strict";
 
-केवल दिए गए तथ्य लिखें। कोई नाम, आंकड़ा या बयान न गढ़ें।
-अनुमान को अनुमान ही बताएं। सरल शुद्ध हिंदी लिखें।
-Markdown या ** जैसे निशान न दें।
-रिपोर्ट 3-5 छोटे पैराग्राफ में हो।
-सोशल पोस्ट अलग और संक्षिप्त हों।
-इन शीर्षकों का इसी क्रम में उपयोग करें:
+const API_URL = "https://hht-ai-news-api.helpinghandstimes.workers.dev/";
 
-मुख्य हेडलाइन:
-उपशीर्षक:
-समाचार रिपोर्ट:
-तथ्य एवं पुष्टि:
-संपादकीय सावधानी:
-Facebook पोस्ट:
-WhatsApp पोस्ट:
-X पोस्ट:`;
-try{
-const t=clean(await askAI(prompt));
-const labels=["मुख्य हेडलाइन","उपशीर्षक","समाचार रिपोर्ट","तथ्य एवं पुष्टि","संपादकीय सावधानी","Facebook पोस्ट","WhatsApp पोस्ट","X पोस्ट"];
-const ids=["headlineOutput","subheadOutput","reportOutput","factOutput","cautionOutput","facebookOutput","whatsappOutput","xOutput"];
-labels.forEach((label,i)=>{
-const next=labels.slice(i+1);
-document.getElementById(ids[i]).textContent=section(t,label,next)||"AI ने अलग सामग्री नहीं दी।";
-});
-msg.textContent="✅ समाचार तैयार है। प्रकाशन से पहले जाँच करें।";
-}catch(e){msg.textContent="❌ त्रुटि: "+e.message}
-finally{btn.disabled=false}
+const fields = [
+"headline","headline_options","subheadline","report","summary",
+"fact_check","source_status","editorial_note","facebook","whatsapp",
+"x_post","seo_title","seo_description","seo_slug","photo_caption","photo_credit"
+];
+
+const labels = {
+headline:"मुख्य हेडलाइन",
+headline_options:"अन्य हेडलाइन सुझाव",
+subheadline:"उपशीर्षक",
+report:"पूरा समाचार",
+summary:"संक्षिप्त सारांश",
+fact_check:"फैक्ट-चेक नोट",
+source_status:"स्रोत और पुष्टि की स्थिति",
+editorial_note:"संपादकीय सावधानी",
+facebook:"Facebook पोस्ट",
+whatsapp:"WhatsApp पोस्ट",
+x_post:"X / Twitter पोस्ट",
+seo_title:"SEO Title",
+seo_description:"SEO Description",
+seo_slug:"SEO URL Slug",
+photo_caption:"फोटो कैप्शन",
+photo_credit:"फोटो क्रेडिट"
+};
+
+const $ = id => document.getElementById(id);
+
+function setStatus(message,type=""){
+  const el=$("status");
+  el.textContent=message;
+  el.className="status "+type;
 }
+
+function getInput(){
+  return {
+    place:$("place").value.trim(),
+    date:$("date").value,
+    topic:$("topic").value.trim(),
+    details:$("details").value.trim(),
+    source:$("source").value.trim(),
+    confirmation:$("confirmation").value,
+    response:$("response").value.trim(),
+    photoCaption:$("photoCaption").value.trim(),
+    photoCredit:$("photoCredit").value.trim()
+  };
+}
+
+function makePrompt(d,headlinesOnly=false){
+  return `
+आप HHT News Live के वरिष्ठ हिंदी समाचार संपादक हैं।
+सभी निर्देशों का पालन करते हुए केवल दिए गए तथ्यों पर आधारित सामग्री तैयार करें।
+
+स्थान: ${d.place}
+तारीख: ${d.date || "उपलब्ध तारीख"}
+समाचार का विषय: ${d.topic}
+घटना का विवरण: ${d.details}
+जानकारी का स्रोत: ${d.source || "उपलब्ध नहीं"}
+पुष्टि की स्थिति: ${d.confirmation}
+संबंधित पक्ष का जवाब: ${d.response || "उपलब्ध नहीं"}
+फोटो विवरण: ${d.photoCaption || "उपलब्ध नहीं"}
+फोटो क्रेडिट: ${d.photoCredit || "उपलब्ध नहीं"}
+
+संपादकीय निर्देश:
+1. समाचार स्पष्ट, निष्पक्ष, तथ्यात्मक और पेशेवर हिंदी में लिखें।
+2. कोई नाम, तारीख, आंकड़ा, आरोप, बयान या तथ्य स्वयं न गढ़ें।
+3. आरोप को आरोप के रूप में लिखें, सिद्ध तथ्य के रूप में नहीं।
+4. पुष्टि नहीं हुई है तो स्पष्ट रूप से अपुष्ट लिखें।
+5. संबंधित पक्ष का जवाब उपलब्ध न हो तो ऐसा दावा न करें कि जवाब लिया गया।
+6. भ्रामक या सनसनीखेज हेडलाइन न बनाएं।
+7. स्थानीय समाचार की शैली रखें और भाषा सरल रखें।
+8. सोशल मीडिया पोस्ट में भी तथ्य न बदलें।
+${headlinesOnly ? "हेडलाइन सुझावों पर विशेष ध्यान दें। बाकी सभी फ़ील्ड भी उचित रूप से भरें।" : ""}
+
+सभी निर्धारित आउटपुट फ़ील्ड भरें। समाचार में कोई काल्पनिक जानकारी न जोड़ें।
+`;
+}
+
+async function callAPI(input,headlinesOnly=false){
+  const response=await fetch(API_URL,{
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({
+      action:headlinesOnly?"headlines":"generate",
+      ...input,
+      prompt:makePrompt(input,headlinesOnly)
+    })
+  });
+
+  const raw=await response.text();
+  let data;
+
+  try{
+    data=JSON.parse(raw);
+  }catch(e){
+    throw new Error("सर्वर से सही JSON जवाब नहीं मिला।");
+  }
+
+  if(!response.ok || data.success===false){
+    throw new Error(data.error || data.message || "AI सर्वर से समाचार तैयार नहीं हो पाया।");
+  }
+
+  if(!data.news){
+    throw new Error(data.error || "सर्वर के जवाब में news डेटा नहीं मिला।");
+  }
+
+  return data.news;
+}
+
+function safeText(value){
+  if(value===null || value===undefined || value==="") return "जानकारी उपलब्ध नहीं।";
+  if(Array.isArray(value)) return value.map(x=>typeof x==="object"?JSON.stringify(x):String(x)).join("\n");
+  if(typeof value==="object") return JSON.stringify(value,null,2);
+  return String(value);
+}
+
+function renderResults(news){
+  const root=$("results");
+  root.innerHTML="";
+
+  fields.forEach(key=>{
+    const box=document.createElement("div");
+    box.className="output-item";
+
+    const head=document.createElement("div");
+    head.className="output-head";
+
+    const title=document.createElement("h3");
+    title.textContent=labels[key];
+
+    const copy=document.createElement("button");
+    copy.className="copy-btn";
+    copy.textContent="कॉपी करें";
+    copy.onclick=()=>copyText(safeText(news[key]),copy);
+
+    const content=document.createElement("div");
+    content.className="output-text";
+    content.textContent=safeText(news[key]);
+
+    head.append(title,copy);
+    box.append(head,content);
+    root.append(box);
+  });
+
+  window.latestNews=news;
+}
+
+async function generateNews(){
+  const d=getInput();
+
+  if(!d.topic || !d.details){
+    setStatus("कृपया समाचार का विषय और पूरा विवरण भरें।","error");
+    return;
+  }
+
+  const btn=$("generateBtn");
+  btn.disabled=true;
+  btn.innerHTML='<span class="spinner"></span> समाचार तैयार हो रहा है...';
+  setStatus("AI समाचार तैयार कर रहा है। कृपया प्रतीक्षा करें।");
+
+  try{
+    const news=await callAPI(d,false);
+    renderResults(news);
+    setStatus("समाचार तैयार हो गया है। प्रकाशन से पहले सभी तथ्यों की जाँच करें।","success");
+  }catch(error){
+    setStatus(error.message,"error");
+  }finally{
+    btn.disabled=false;
+    btn.textContent="✍️ समाचार तैयार करें";
+  }
+}
+
 async function suggestHeadlines(){
-const topic=document.getElementById("topic").value.trim();
-if(!topic){alert("पहले विषय लिखें");return}
-try{
-const t=await askAI("इस विषय पर 8 तथ्यपरक हिंदी हेडलाइन दें: "+topic);
-document.getElementById("headlineOutput").textContent=clean(t);
-}catch(e){document.getElementById("statusMessage").textContent=e.message}
+  const d=getInput();
+
+  if(!d.topic){
+    setStatus("पहले समाचार का विषय लिखें।","error");
+    return;
+  }
+
+  const btn=$("headlineBtn");
+  btn.disabled=true;
+  btn.textContent="सुझाव तैयार हो रहे हैं...";
+  setStatus("हेडलाइन सुझाव तैयार किए जा रहे हैं।");
+
+  try{
+    const news=await callAPI(d,true);
+    renderResults(news);
+    setStatus("हेडलाइन सुझाव तैयार हैं।","success");
+  }catch(error){
+    setStatus(error.message,"error");
+  }finally{
+    btn.disabled=false;
+    btn.textContent="हेडलाइन सुझाव";
+  }
 }
-async function copyText(id){
-const t=document.getElementById(id).textContent.trim();
-if(!t||t==="—"){alert("कॉपी करने के लिए सामग्री नहीं है");return}
-try{await navigator.clipboard.writeText(t);alert("कॉपी हो गया")}
-catch(e){const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();document.execCommand("copy");a.remove();alert("कॉपी हो गया")}
+
+async function copyText(text,button){
+  try{
+    await navigator.clipboard.writeText(text);
+    const old=button.textContent;
+    button.textContent="कॉपी हो गया ✓";
+    setTimeout(()=>button.textContent=old,1500);
+  }catch(e){
+    const area=document.createElement("textarea");
+    area.value=text;
+    document.body.appendChild(area);
+    area.select();
+    document.execCommand("copy");
+    area.remove();
+    button.textContent="कॉपी हो गया ✓";
+    setTimeout(()=>button.textContent="कॉपी करें",1500);
+  }
 }
+
+async function copyAll(){
+  if(!window.latestNews){
+    setStatus("पहले समाचार तैयार करें।","error");
+    return;
+  }
+
+  const text=fields.map(k=>labels[k]+"\n"+safeText(window.latestNews[k])).join("\n\n--------------------\n\n");
+
+  try{
+    await navigator.clipboard.writeText(text);
+    setStatus("सभी सामग्री कॉपी हो गई।","success");
+  }catch(e){
+    setStatus("कॉपी नहीं हो पाया। अलग-अलग कॉपी बटन इस्तेमाल करें।","error");
+  }
+}
+
+function saveDraft(){
+  try{
+    localStorage.setItem("hht_news_writer_draft",JSON.stringify(getInput()));
+    setStatus("ड्राफ्ट इस ब्राउज़र में सेव हो गया।","success");
+  }catch(e){
+    setStatus("ड्राफ्ट सेव नहीं हो पाया।","error");
+  }
+}
+
+function loadDraft(){
+  const saved=localStorage.getItem("hht_news_writer_draft");
+
+  if(!saved){
+    setStatus("कोई सेव किया हुआ ड्राफ्ट नहीं मिला।","error");
+    return;
+  }
+
+  try{
+    const d=JSON.parse(saved);
+    Object.keys(d).forEach(k=>{
+      if($(k)) $(k).value=d[k]||"";
+    });
+    setStatus("ड्राफ्ट लोड हो गया।","success");
+  }catch(e){
+    setStatus("ड्राफ्ट पढ़ने में समस्या हुई।","error");
+  }
+}
+
 function clearForm(){
-["topic","date","details","source"].forEach(id=>document.getElementById(id).value="");
-["headlineOutput","subheadOutput","reportOutput","factOutput","cautionOutput","facebookOutput","whatsappOutput","xOutput"].forEach(id=>document.getElementById(id).textContent="—");
-document.getElementById("place").value="अमरोहा, उत्तर प्रदेश";
-document.getElementById("statusMessage").textContent="";
+  if(!confirm("क्या आप फॉर्म की सभी जानकारी साफ करना चाहते हैं?")) return;
+
+  ["topic","details","source","response","photoCaption","photoCredit"].forEach(id=>$(id).value="");
+
+  $("place").value="अमरोहा, उत्तर प्रदेश";
+  $("date").value="";
+  $("confirmation").selectedIndex=0;
+  $("photo").value="";
+  $("photoPreview").style.display="none";
+  $("results").innerHTML='<p class="small">आपका तैयार समाचार यहाँ दिखाई देगा।</p>';
+  window.latestNews=null;
+  setStatus("फॉर्म साफ कर दिया गया।");
 }
+
+$("photo").addEventListener("change",function(){
+  const file=this.files && this.files[0];
+
+  if(!file){
+    $("photoPreview").style.display="none";
+    return;
+  }
+
+  if(!file.type.startsWith("image/")){
+    setStatus("कृपया सही इमेज फाइल चुनें।","error");
+    return;
+  }
+
+  const reader=new FileReader();
+  reader.onload=e=>{
+    $("photoPreview").src=e.target.result;
+    $("photoPreview").style.display="block";
+  };
+  reader.readAsDataURL(file);
+});
+
+function downloadText(){
+  if(!window.latestNews){
+    setStatus("पहले समाचार तैयार करें।","error");
+    return;
+  }
+
+  const text="HHT NEWS LIVE\n\n"+fields.map(k=>labels[k]+"\n"+safeText(window.latestNews[k])).join("\n\n");
+  const blob=new Blob(["\uFEFF"+text],{type:"text/plain;charset=utf-8"});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+
+  a.href=url;
+  a.download="HHT-News-"+new Date().toISOString().slice(0,10)+".txt";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+}
+
+const today=new Date();
+$("date").value=[
+today.getFullYear(),
+String(today.getMonth()+1).padStart(2,"0"),
+String(today.getDate()).padStart(2,"0")
+].join("-");
 </script>
 </body>
 </html>
