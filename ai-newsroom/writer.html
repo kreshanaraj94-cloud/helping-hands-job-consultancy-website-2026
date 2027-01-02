@@ -150,15 +150,15 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:13px}
 <script>
 "use strict";
 
-const API_URL = "https://hht-ai-news-api.helpinghandstimes.workers.dev/";
+const API_URL="https://hht-ai-news-api.helpinghandstimes.workers.dev/";
 
-const fields = [
+const fields=[
 "headline","headline_options","subheadline","report","summary",
 "fact_check","source_status","editorial_note","facebook","whatsapp",
 "x_post","seo_title","seo_description","seo_slug","photo_caption","photo_credit"
 ];
 
-const labels = {
+const labels={
 headline:"मुख्य हेडलाइन",
 headline_options:"अन्य हेडलाइन सुझाव",
 subheadline:"उपशीर्षक",
@@ -177,7 +177,7 @@ photo_caption:"फोटो कैप्शन",
 photo_credit:"फोटो क्रेडिट"
 };
 
-const $ = id => document.getElementById(id);
+const $=id=>document.getElementById(id);
 
 function setStatus(message,type=""){
   const el=$("status");
@@ -186,7 +186,7 @@ function setStatus(message,type=""){
 }
 
 function getInput(){
-  return {
+  return{
     place:$("place").value.trim(),
     date:$("date").value,
     topic:$("topic").value.trim(),
@@ -202,30 +202,36 @@ function getInput(){
 function makePrompt(d,headlinesOnly=false){
   return `
 आप HHT News Live के वरिष्ठ हिंदी समाचार संपादक हैं।
-सभी निर्देशों का पालन करते हुए केवल दिए गए तथ्यों पर आधारित सामग्री तैयार करें।
+केवल दिए गए तथ्यों के आधार पर सामग्री तैयार करें।
 
 स्थान: ${d.place}
-तारीख: ${d.date || "उपलब्ध तारीख"}
+तारीख: ${d.date||"उपलब्ध तारीख"}
 समाचार का विषय: ${d.topic}
 घटना का विवरण: ${d.details}
-जानकारी का स्रोत: ${d.source || "उपलब्ध नहीं"}
+जानकारी का स्रोत: ${d.source||"उपलब्ध नहीं"}
 पुष्टि की स्थिति: ${d.confirmation}
-संबंधित पक्ष का जवाब: ${d.response || "उपलब्ध नहीं"}
-फोटो विवरण: ${d.photoCaption || "उपलब्ध नहीं"}
-फोटो क्रेडिट: ${d.photoCredit || "उपलब्ध नहीं"}
+संबंधित पक्ष का जवाब: ${d.response||"उपलब्ध नहीं"}
+फोटो विवरण: ${d.photoCaption||"उपलब्ध नहीं"}
+फोटो क्रेडिट: ${d.photoCredit||"उपलब्ध नहीं"}
 
 संपादकीय निर्देश:
 1. समाचार स्पष्ट, निष्पक्ष, तथ्यात्मक और पेशेवर हिंदी में लिखें।
 2. कोई नाम, तारीख, आंकड़ा, आरोप, बयान या तथ्य स्वयं न गढ़ें।
 3. आरोप को आरोप के रूप में लिखें, सिद्ध तथ्य के रूप में नहीं।
 4. पुष्टि नहीं हुई है तो स्पष्ट रूप से अपुष्ट लिखें।
-5. संबंधित पक्ष का जवाब उपलब्ध न हो तो ऐसा दावा न करें कि जवाब लिया गया।
+5. जवाब उपलब्ध न हो तो जवाब मिलने का दावा न करें।
 6. भ्रामक या सनसनीखेज हेडलाइन न बनाएं।
-7. स्थानीय समाचार की शैली रखें और भाषा सरल रखें।
+7. स्थानीय समाचार की सरल और स्पष्ट हिंदी रखें।
 8. सोशल मीडिया पोस्ट में भी तथ्य न बदलें।
-${headlinesOnly ? "हेडलाइन सुझावों पर विशेष ध्यान दें। बाकी सभी फ़ील्ड भी उचित रूप से भरें।" : ""}
+9. SEO Title संक्षिप्त और विषय से संबंधित हो।
+10. SEO Description लगभग 150 अक्षरों में लिखें।
+11. SEO URL Slug छोटा, स्पष्ट और अंग्रेजी अक्षरों में हो।
+12. headline_options में कम से कम तीन वैकल्पिक हेडलाइन दें।
+13. source_status में दिए गए स्रोत और पुष्टि की स्थिति स्पष्ट लिखें।
+14. फोटो की जानकारी न हो तो फोटो से जुड़ा कोई तथ्य न गढ़ें।
+${headlinesOnly?"हेडलाइन सुझावों पर विशेष ध्यान दें। अन्य सभी आउटपुट फ़ील्ड भी भरें।":""}
 
-सभी निर्धारित आउटपुट फ़ील्ड भरें। समाचार में कोई काल्पनिक जानकारी न जोड़ें।
+सभी निर्धारित आउटपुट फ़ील्ड भरें। कोई काल्पनिक जानकारी न जोड़ें।
 `;
 }
 
@@ -249,27 +255,78 @@ async function callAPI(input,headlinesOnly=false){
     throw new Error("सर्वर से सही JSON जवाब नहीं मिला।");
   }
 
-  if(!response.ok || data.success===false){
-    throw new Error(data.error || data.message || "AI सर्वर से समाचार तैयार नहीं हो पाया।");
+  if(!response.ok||data.success===false){
+    throw new Error(data.error||data.message||"AI सर्वर से समाचार तैयार नहीं हो पाया।");
   }
 
   if(!data.news){
-    throw new Error(data.error || "सर्वर के जवाब में news डेटा नहीं मिला।");
+    throw new Error(data.error||"सर्वर के जवाब में news डेटा नहीं मिला।");
   }
 
   return data.news;
 }
 
 function safeText(value){
-  if(value===null || value===undefined || value==="") return "जानकारी उपलब्ध नहीं।";
-  if(Array.isArray(value)) return value.map(x=>typeof x==="object"?JSON.stringify(x):String(x)).join("\n");
-  if(typeof value==="object") return JSON.stringify(value,null,2);
+  if(value===null||value===undefined||value==="")return "जानकारी उपलब्ध नहीं।";
+  if(Array.isArray(value))return value.map(x=>typeof x==="object"?JSON.stringify(x):String(x)).join("\n");
+  if(typeof value==="object")return JSON.stringify(value,null,2);
   return String(value);
+}
+
+function makeSeoSlug(text){
+  const cleaned=String(text||"hht-news")
+    .trim()
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}\s-]/gu,"")
+    .replace(/\s+/g,"-")
+    .replace(/-+/g,"-")
+    .replace(/^-|-$/g,"");
+  return cleaned||"hht-news";
+}
+
+function completeNews(news,input){
+  const result={...news};
+  const headline=String(result.headline||input.topic||"HHT News Live समाचार").trim();
+  const summary=String(result.summary||result.report||input.details||"").trim();
+
+  if(!result.headline_options){
+    result.headline_options="अलग हेडलाइन सुझाव उपलब्ध नहीं हुए। ऊपर दिए गए ‘हेडलाइन सुझाव’ बटन से दोबारा प्रयास करें।";
+  }
+
+  if(!result.source_status){
+    result.source_status=
+      "जानकारी का स्रोत: "+(input.source||"उपलब्ध नहीं")+
+      "\nपुष्टि की स्थिति: "+input.confirmation;
+  }
+
+  if(!result.seo_title){
+    result.seo_title=headline.slice(0,65);
+  }
+
+  if(!result.seo_description){
+    result.seo_description=summary.slice(0,155)||"HHT News Live पर समाचार और ताजा जानकारी।";
+  }
+
+  if(!result.seo_slug){
+    result.seo_slug=makeSeoSlug(input.topic||headline);
+  }
+
+  if(!result.photo_caption){
+    result.photo_caption=input.photoCaption||"फोटो उपलब्ध नहीं कराई गई।";
+  }
+
+  if(!result.photo_credit){
+    result.photo_credit=input.photoCredit||"फोटो क्रेडिट उपलब्ध नहीं।";
+  }
+
+  return result;
 }
 
 function renderResults(news){
   const root=$("results");
   root.innerHTML="";
+  const input=getInput();
+  const complete=completeNews(news,input);
 
   fields.forEach(key=>{
     const box=document.createElement("div");
@@ -284,24 +341,24 @@ function renderResults(news){
     const copy=document.createElement("button");
     copy.className="copy-btn";
     copy.textContent="कॉपी करें";
-    copy.onclick=()=>copyText(safeText(news[key]),copy);
+    copy.onclick=()=>copyText(safeText(complete[key]),copy);
 
     const content=document.createElement("div");
     content.className="output-text";
-    content.textContent=safeText(news[key]);
+    content.textContent=safeText(complete[key]);
 
     head.append(title,copy);
     box.append(head,content);
     root.append(box);
   });
 
-  window.latestNews=news;
+  window.latestNews=complete;
 }
 
 async function generateNews(){
   const d=getInput();
 
-  if(!d.topic || !d.details){
+  if(!d.topic||!d.details){
     setStatus("कृपया समाचार का विषय और पूरा विवरण भरें।","error");
     return;
   }
@@ -339,7 +396,7 @@ async function suggestHeadlines(){
   try{
     const news=await callAPI(d,true);
     renderResults(news);
-    setStatus("हेडलाइन सुझाव तैयार हैं।","success");
+    setStatus("हेडलाइन सुझाव तैयार हैं। प्रकाशन से पहले तथ्य जाँचें।","success");
   }catch(error){
     setStatus(error.message,"error");
   }finally{
@@ -402,7 +459,7 @@ function loadDraft(){
   try{
     const d=JSON.parse(saved);
     Object.keys(d).forEach(k=>{
-      if($(k)) $(k).value=d[k]||"";
+      if($(k))$(k).value=d[k]||"";
     });
     setStatus("ड्राफ्ट लोड हो गया।","success");
   }catch(e){
@@ -411,7 +468,7 @@ function loadDraft(){
 }
 
 function clearForm(){
-  if(!confirm("क्या आप फॉर्म की सभी जानकारी साफ करना चाहते हैं?")) return;
+  if(!confirm("क्या आप फॉर्म की सभी जानकारी साफ करना चाहते हैं?"))return;
 
   ["topic","details","source","response","photoCaption","photoCredit"].forEach(id=>$(id).value="");
 
@@ -426,7 +483,7 @@ function clearForm(){
 }
 
 $("photo").addEventListener("change",function(){
-  const file=this.files && this.files[0];
+  const file=this.files&&this.files[0];
 
   if(!file){
     $("photoPreview").style.display="none";
@@ -452,7 +509,9 @@ function downloadText(){
     return;
   }
 
-  const text="HHT NEWS LIVE\n\n"+fields.map(k=>labels[k]+"\n"+safeText(window.latestNews[k])).join("\n\n");
+  const text="HHT NEWS LIVE\n\n"+
+    fields.map(k=>labels[k]+"\n"+safeText(window.latestNews[k])).join("\n\n");
+
   const blob=new Blob(["\uFEFF"+text],{type:"text/plain;charset=utf-8"});
   const url=URL.createObjectURL(blob);
   const a=document.createElement("a");
