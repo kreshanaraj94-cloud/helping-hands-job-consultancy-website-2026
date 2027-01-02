@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="hi">
 <head>
@@ -7,355 +6,156 @@
 <title>HHT News Live - AI News Writer</title>
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;background:#f1f4f9;color:#17243a;
- font-family:Arial,"Noto Sans Devanagari",sans-serif;
- line-height:1.7
-}
-header{
- background:linear-gradient(120deg,#101c32,#20528b);
- color:white;padding:22px 16px;text-align:center
-}
+body{margin:0;background:#f1f4f9;color:#17243a;font-family:Arial,"Noto Sans Devanagari",sans-serif;line-height:1.7}
+header{background:linear-gradient(120deg,#101c32,#20528b);color:#fff;padding:22px 16px;text-align:center}
 header small{letter-spacing:2px;font-weight:bold}
 header h1{margin:5px;font-size:25px}
 header p{margin:0;color:#dce8f7}
 main{max-width:850px;margin:20px auto;padding:0 12px}
-.panel{
- background:white;border:1px solid #e2e8f0;
- border-radius:16px;padding:20px;
- margin-bottom:18px;
- box-shadow:0 4px 16px #17243a0b
-}
+.panel,.result-card{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:16px;margin-bottom:18px}
 h2{font-size:21px;margin:0 0 16px}
 label{display:block;font-weight:bold;margin:14px 0 6px}
-input,textarea,select{
- width:100%;padding:13px;border:1px solid #cbd5e1;
- border-radius:9px;font:inherit;background:white;color:#17243a
-}
-textarea{min-height:125px;resize:vertical}
-button{
- border:0;border-radius:10px;padding:13px 16px;
- font-size:15px;font-weight:bold;cursor:pointer
-}
+input,textarea,select{width:100%;padding:13px;border:1px solid #cbd5e1;border-radius:9px;font:inherit}
+textarea{min-height:125px}
+button{border:0;border-radius:10px;padding:13px 16px;font-size:15px;font-weight:bold;cursor:pointer}
 .primary{background:#174b80;color:white;width:100%;margin-top:18px}
 .secondary{background:#e9f0f8;color:#174b80}
 .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
-#output{
- white-space:pre-wrap;min-height:180px;
- background:#f8fafc;border:1px solid #dbe3ed;
- border-radius:10px;padding:16px;overflow-wrap:anywhere
-}
-.note{font-size:13px;color:#68758a;margin-top:12px}
-.status{font-size:14px;margin-top:12px;color:#174b80}
+.result-body{white-space:pre-wrap;overflow-wrap:anywhere;background:#f8fafc;border:1px solid #dbe3ed;border-radius:10px;padding:14px}
+.note{font-size:13px;color:#68758a}
+.status{font-size:14px;color:#174b80}
 footer{text-align:center;color:#64748b;padding:25px;font-size:13px}
-button:disabled{opacity:.6;cursor:wait}
 </style>
 </head>
 <body>
-
 <header>
- <small>HHT NEWS LIVE</small>
- <h1>🤖 AI News Writer</h1>
- <p>समाचार ड्राफ्ट तैयार करें — संपादकीय सहायता</p>
+<small>HHT NEWS LIVE</small>
+<h1>🤖 AI News Writer</h1>
+<p>समाचार ड्राफ्ट तैयार करें — संपादकीय सहायता</p>
 </header>
-
 <main>
- <section class="panel">
-  <h2>📰 समाचार की जानकारी भरें</h2>
+<section class="panel">
+<h2>📰 समाचार की जानकारी भरें</h2>
+<label>स्थान / क्षेत्र</label>
+<input id="place" value="अमरोहा, उत्तर प्रदेश">
+<label>खबर का विषय / हेडलाइन</label>
+<input id="topic" placeholder="खबर किस बारे में है?">
+<button class="secondary" onclick="suggestHeadlines()">💡 हेडलाइन सुझाव दें</button>
+<label>घटना की तारीख</label>
+<input id="date" type="date">
+<label>घटना का पूरा विवरण</label>
+<textarea id="details" placeholder="घटना का पूरा विवरण लिखें"></textarea>
+<label>जानकारी का स्रोत / स्रोत लिंक</label>
+<input id="source" placeholder="अखबार, प्रेस नोट या URL">
+<label>पुष्टि की स्थिति</label>
+<select id="status">
+<option>प्रारंभिक जानकारी — पुष्टि बाकी है</option>
+<option>स्रोत से प्राप्त जानकारी — अतिरिक्त पुष्टि आवश्यक</option>
+<option>संबंधित आधिकारिक स्रोत से पुष्टि की गई</option>
+</select>
+<button class="primary" id="generate" onclick="makeDraft()">✨ Gemini AI से समाचार तैयार करें</button>
+<div id="statusMessage" class="status"></div>
+<p class="note">प्रकाशन से पहले तथ्य सत्यापन अनिवार्य है।</p>
+</section>
 
-  <label for="place">स्थान / क्षेत्र</label>
-  <input id="place" value="अमरोहा, उत्तर प्रदेश"
-   placeholder="जैसे: अमरोहा, मुरादाबाद">
+<section class="panel">
+<h2>📋 तैयार समाचार</h2>
+<div class="result-card"><h3>मुख्य हेडलाइन</h3><div class="result-body" id="headlineOutput">—</div><button class="secondary" onclick="copyText('headlineOutput')">📋 कॉपी करें</button></div>
+<div class="result-card"><h3>उपशीर्षक</h3><div class="result-body" id="subheadOutput">—</div><button class="secondary" onclick="copyText('subheadOutput')">📋 कॉपी करें</button></div>
+<div class="result-card"><h3>समाचार रिपोर्ट</h3><div class="result-body" id="reportOutput">—</div><button class="secondary" onclick="copyText('reportOutput')">📋 खबर कॉपी करें</button></div>
+<div class="result-card"><h3>तथ्य एवं पुष्टि</h3><div class="result-body" id="factOutput">—</div><button class="secondary" onclick="copyText('factOutput')">📋 कॉपी करें</button></div>
+<div class="result-card"><h3>संपादकीय सावधानी</h3><div class="result-body" id="cautionOutput">—</div><button class="secondary" onclick="copyText('cautionOutput')">📋 कॉपी करें</button></div>
+<button class="secondary" onclick="clearForm()">नया ड्राफ्ट</button>
+</section>
 
-  <label for="topic">खबर का विषय / हेडलाइन</label>
-  <input id="topic" placeholder="खबर किस बारे में है?">
-
-  <div class="actions">
-   <button class="secondary" type="button"
-   onclick="suggestHeadlines()">💡 हेडलाइन सुझाव दें</button>
-  </div>
-
-  <label for="date">घटना की तारीख</label>
-  <input id="date" type="date">
-
-  <label for="details">घटना का पूरा विवरण</label>
-  <textarea id="details"
-   placeholder="क्या हुआ, कहाँ हुआ, किससे संबंधित है? केवल पुष्ट जानकारी लिखें।"></textarea>
-
-  <label for="source">जानकारी का स्रोत</label>
-  <input id="source"
-   placeholder="जैसे: पुलिस प्रेस नोट, अधिकारी का बयान">
-  
-<label for="newsPhoto">मुख्य फोटो चुनें</label>
-<input id="newsPhoto" type="file" accept="image/*">
-
-<div id="photoPreviewWrap" style="display:none;margin-top:12px;padding:12px;border:1px solid #dbe3ed;border-radius:10px;background:#f8fafc">
-  <img id="photoPreview" alt="चुनी गई खबर की फोटो" style="display:block;width:100%;max-height:320px;object-fit:contain;border-radius:8px">
-  <p id="photoName" class="note"></p>
-  <button class="secondary" type="button" onclick="clearPhoto()">फोटो हटाएँ</button>
-</div>
-<p class="note">फोटो चुनकर उसका प्रीव्यू देखें।</p>
-
-
-  <label for="status">पुष्टि की स्थिति</label>
-  <select id="status">
-   <option value="प्रारंभिक जानकारी — पुष्टि बाकी है">प्रारंभिक जानकारी — पुष्टि बाकी है</option>
-   <option value="स्रोत से प्राप्त जानकारी — अतिरिक्त पुष्टि आवश्यक">स्रोत से प्राप्त जानकारी — अतिरिक्त पुष्टि आवश्यक</option>
-   <option value="संबंधित आधिकारिक स्रोत से पुष्टि की गई">आधिकारिक स्रोत से पुष्टि की गई</option>
-  </select>
-
-  <button class="primary" id="generate"
-   type="button" onclick="makeDraft()">✨ Gemini AI से समाचार तैयार करें</button>
-
-  <div id="statusMessage" class="status"></div>
-
-  <p class="note">
-   ध्यान दें: AI द्वारा तैयार खबर प्रकाशन से पहले संपादकीय जाँच और तथ्य सत्यापन अनिवार्य है।
-  </p>
- </section>
-
- <section class="panel">
-  <h2>📋 समाचार ड्राफ्ट</h2>
-  <div id="output">आपकी तैयार खबर यहाँ दिखाई देगी।</div>
-
-  <div class="actions">
-   <button class="secondary" onclick="copyText('output')">📋 खबर कॉपी करें</button>
-   <button class="secondary" onclick="makeSocial()">📱 सोशल मीडिया पोस्ट</button>
-   <button class="secondary" onclick="clearForm()">नया ड्राफ्ट</button>
-  </div>
- </section>
-
- <section class="panel">
-  <h2>📢 सोशल मीडिया पोस्ट</h2>
-  <div id="socialOutput">समाचार तैयार होने के बाद यहाँ पोस्ट बनेगी।</div>
-  <div class="actions">
-   <button class="secondary" onclick="copyText('socialOutput')">📋 पोस्ट कॉपी करें</button>
-  </div>
- </section>
+<section class="panel">
+<h2>📢 सोशल मीडिया पोस्ट</h2>
+<div class="result-card"><h3>Facebook पोस्ट</h3><div class="result-body" id="facebookOutput">—</div><button class="secondary" onclick="copyText('facebookOutput')">📋 कॉपी करें</button></div>
+<div class="result-card"><h3>WhatsApp पोस्ट</h3><div class="result-body" id="whatsappOutput">—</div><button class="secondary" onclick="copyText('whatsappOutput')">📋 कॉपी करें</button></div>
+<div class="result-card"><h3>X पोस्ट</h3><div class="result-body" id="xOutput">—</div><button class="secondary" onclick="copyText('xOutput')">📋 कॉपी करें</button></div>
+</section>
 </main>
-
-<footer>
- HHT News Live · HHT AI Newsroom · सत्यमेव जयते
-</footer>
-
+<footer>HHT News Live · सत्यमेव जयते</footer>
 <script>
-const API_URL =
- "https://hht-ai-news-api.helpinghandstimes.workers.dev";
-
-let lastNews = "";
-
-function getInputs(){
- return {
-  place:document.getElementById("place").value.trim(),
-  topic:document.getElementById("topic").value.trim(),
-  date:document.getElementById("date").value,
-  details:document.getElementById("details").value.trim(),
-  source:document.getElementById("source").value.trim(),
-  status:document.getElementById("status").value
- };
-}
-
+const API_URL="https://hht-ai-news-api.helpinghandstimes.workers.dev";
+function clean(t){return(t||"").replace(/```/g,"").replace(/^#{1,6}\s*/gm,"").replace(/\*\*(.*?)\*\*/g,"$1").replace(/\[मूल स्रोत लिंक\]/gi,"").trim();}
 async function askAI(prompt){
- const response = await fetch(API_URL,{
-  method:"POST",
-  headers:{"Content-Type":"application/json"},
-  body:JSON.stringify({prompt})
- });
-
- const data = await response.json();
-
- if(!response.ok || data.error || data.success === false){
-  throw new Error(data.error || "AI सेवा से जवाब नहीं मिला।");
- }
-
- if(!data.news){
-  throw new Error("AI से समाचार प्राप्त नहीं हुआ।");
- }
-
- return typeof data.news === "string"
-  ? data.news : JSON.stringify(data.news,null,2);
+const r=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt})});
+let d;try{d=await r.json()}catch(e){throw Error("API का जवाब पढ़ा नहीं जा सका")}
+if(!r.ok||d.error||!d.news)throw Error(d.error||"AI से जवाब नहीं मिला");
+return typeof d.news==="string"?d.news:JSON.stringify(d.news);
 }
-
+function section(t,label,next){
+const a=t.indexOf(label+":");if(a<0)return"";
+const start=a+label.length+1;
+let end=t.length;
+next.forEach(n=>{const p=t.indexOf(n+":",start);if(p>=0&&p<end)end=p});
+return clean(t.slice(start,end));
+}
 async function makeDraft(){
- const d=getInputs();
+const place=document.getElementById("place").value.trim();
+const topic=document.getElementById("topic").value.trim();
+const date=document.getElementById("date").value;
+const details=document.getElementById("details").value.trim();
+const source=document.getElementById("source").value.trim();
+const status=document.getElementById("status").value;
+if(!place||!topic||!details){alert("स्थान, विषय और विवरण भरें");return}
+const btn=document.getElementById("generate"),msg=document.getElementById("statusMessage");
+btn.disabled=true;msg.textContent="Gemini AI समाचार तैयार कर रहा है...";
+const prompt=`आप HHT News Live के हिंदी समाचार संपादक हैं।
+स्थान: ${place}
+विषय: ${topic}
+तारीख: ${date}
+विवरण: ${details}
+स्रोत: ${source||"उपलब्ध नहीं"}
+पुष्टि: ${status}
 
- if(!d.place || !d.topic || !d.details){
-  alert("कृपया स्थान, खबर का विषय और घटना का विवरण भरें।");
-  return;
- }
-
- const btn=document.getElementById("generate");
- const status=document.getElementById("statusMessage");
-
- btn.disabled=true;
- btn.textContent="⏳ AI समाचार तैयार कर रहा है...";
- status.textContent="Gemini AI से संपर्क हो रहा है...";
-
- const prompt=`
-आप HHT News Live के वरिष्ठ हिंदी समाचार संपादक हैं।
-
-नीचे दिए गए तथ्यों के आधार पर प्रोफेशनल हिंदी समाचार तैयार करें।
-
-स्थान: ${d.place}
-विषय: ${d.topic}
-तारीख: ${d.date || "उल्लेख नहीं"}
-घटना का विवरण: ${d.details}
-जानकारी का स्रोत: ${d.source || "स्रोत उपलब्ध नहीं"}
-पुष्टि की स्थिति: ${d.status}
-
-निर्देश:
-1. स्पष्ट और आकर्षक हिंदी हेडलाइन दें।
-2. समाचार को प्रोफेशनल पत्रकारिता शैली में लिखें।
-3. शुरुआत में मुख्य घटना का सार दें।
-4. तथ्य, आरोप और आधिकारिक बयान में अंतर रखें।
-5. कोई नाम, संख्या, बयान या तथ्य अपनी ओर से न गढ़ें।
-6. अपुष्ट जानकारी को स्पष्ट रूप से अपुष्ट बताएं।
-7. उपलब्ध जानकारी से आगे निष्कर्ष न निकालें।
-8. अंत में आगे की पुष्टि के लिए जरूरी बिंदु लिखें।
-9. Facebook और WhatsApp के लिए संक्षिप्त पोस्ट भी दें।
-10. X के लिए छोटी पोस्ट दें।
-11. खबर में कोई काल्पनिक उद्धरण न जोड़ें।
-
-आउटपुट प्रारूप:
+केवल दिए गए तथ्य लिखें। कोई नाम, आंकड़ा या बयान न गढ़ें।
+अनुमान को अनुमान ही बताएं। सरल शुद्ध हिंदी लिखें।
+Markdown या ** जैसे निशान न दें।
+रिपोर्ट 3-5 छोटे पैराग्राफ में हो।
+सोशल पोस्ट अलग और संक्षिप्त हों।
+इन शीर्षकों का इसी क्रम में उपयोग करें:
 
 मुख्य हेडलाइन:
 उपशीर्षक:
 समाचार रिपोर्ट:
-तथ्य एवं पुष्टि की स्थिति:
+तथ्य एवं पुष्टि:
 संपादकीय सावधानी:
 Facebook पोस्ट:
 WhatsApp पोस्ट:
-X पोस्ट:
-
-भाषा सरल, शुद्ध और प्रभावशाली हिंदी रखें।
-`;
-
- try{
-  const news=await askAI(prompt);
-  lastNews=news;
-  document.getElementById("output").textContent=news;
-  status.textContent="✅ समाचार ड्राफ्ट तैयार है। प्रकाशन से पहले जाँच करें।";
- }catch(error){
-  status.textContent="❌ त्रुटि: "+error.message;
- }finally{
-  btn.disabled=false;
-  btn.textContent="✨ Gemini AI से समाचार तैयार करें";
- }
-}
-
-async function suggestHeadlines(){
- const d=getInputs();
-
- if(!d.topic){
-  alert("पहले खबर का विषय लिखें।");
-  return;
- }
-
- const status=document.getElementById("statusMessage");
- status.textContent="हेडलाइन सुझाव तैयार हो रहे हैं...";
-
- try{
-  const result=await askAI(
-   "इस विषय पर हिंदी में 8 अलग-अलग तथ्यपरक समाचार हेडलाइन सुझाएं। "+
-   "कोई अपुष्ट दावा न जोड़ें। विषय: "+d.topic+
-   "। स्थान: "+d.place
-  );
-  document.getElementById("output").textContent=result;
-  status.textContent="✅ हेडलाइन सुझाव तैयार हैं।";
- }catch(error){
-  status.textContent="❌ "+error.message;
- }
-}
-
-async function makeSocial(){
- if(!lastNews){
-  alert("पहले समाचार तैयार करें।");
-  return;
- }
-
- document.getElementById("socialOutput").textContent=lastNews;
-}
-
-async function copyText(id){
- const el=document.getElementById(id);
- const text=el.textContent.trim();
-
- if(!text){
-  alert("कॉपी करने के लिए सामग्री उपलब्ध नहीं है।");
-  return;
- }
-
- try{
-  await navigator.clipboard.writeText(text);
-  alert("✅ कॉपी हो गया!");
- }catch(e){
-  const area=document.createElement("textarea");
-  area.value=text;
-  document.body.appendChild(area);
-  area.select();
-  document.execCommand("copy");
-  area.remove();
-  alert("कॉपी हो गया!");
- }
-}
-
- 
-function clearPhoto(){
-  const input=document.getElementById("newsPhoto");
-  const preview=document.getElementById("photoPreview");
-
-  if(preview.dataset.url){
-    URL.revokeObjectURL(preview.dataset.url);
-  }
-
-  input.value="";
-  preview.removeAttribute("src");
-  delete preview.dataset.url;
-
-  document.getElementById("photoPreviewWrap").style.display="none";
-  document.getElementById("photoName").textContent="";
-}
-
-document.getElementById("newsPhoto").addEventListener("change",function(){
-  const file=this.files && this.files[0];
-
-  if(!file){
-    clearPhoto();
-    return;
-  }
-
-  if(!file.type.startsWith("image/")){
-    alert("कृपया फोटो चुनें।");
-    clearPhoto();
-    return;
-  }
-
-  const preview=document.getElementById("photoPreview");
-
-  if(preview.dataset.url){
-    URL.revokeObjectURL(preview.dataset.url);
-  }
-
-  const url=URL.createObjectURL(file);
-  preview.src=url;
-  preview.dataset.url=url;
-
-  document.getElementById("photoName").textContent="चुनी गई फोटो: "+file.name;
-  document.getElementById("photoPreviewWrap").style.display="block";
+X पोस्ट:`;
+try{
+const t=clean(await askAI(prompt));
+const labels=["मुख्य हेडलाइन","उपशीर्षक","समाचार रिपोर्ट","तथ्य एवं पुष्टि","संपादकीय सावधानी","Facebook पोस्ट","WhatsApp पोस्ट","X पोस्ट"];
+const ids=["headlineOutput","subheadOutput","reportOutput","factOutput","cautionOutput","facebookOutput","whatsappOutput","xOutput"];
+labels.forEach((label,i)=>{
+const next=labels.slice(i+1);
+document.getElementById(ids[i]).textContent=section(t,label,next)||"AI ने अलग सामग्री नहीं दी।";
 });
-
- 
+msg.textContent="✅ समाचार तैयार है। प्रकाशन से पहले जाँच करें।";
+}catch(e){msg.textContent="❌ त्रुटि: "+e.message}
+finally{btn.disabled=false}
+}
+async function suggestHeadlines(){
+const topic=document.getElementById("topic").value.trim();
+if(!topic){alert("पहले विषय लिखें");return}
+try{
+const t=await askAI("इस विषय पर 8 तथ्यपरक हिंदी हेडलाइन दें: "+topic);
+document.getElementById("headlineOutput").textContent=clean(t);
+}catch(e){document.getElementById("statusMessage").textContent=e.message}
+}
+async function copyText(id){
+const t=document.getElementById(id).textContent.trim();
+if(!t||t==="—"){alert("कॉपी करने के लिए सामग्री नहीं है");return}
+try{await navigator.clipboard.writeText(t);alert("कॉपी हो गया")}
+catch(e){const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();document.execCommand("copy");a.remove();alert("कॉपी हो गया")}
+}
 function clearForm(){
- clearPhoto();
- ["place","topic","date","details","source"].forEach(id=>{
-  document.getElementById(id).value="";
- });
- document.getElementById("place").value="अमरोहा, उत्तर प्रदेश";
- document.getElementById("status").selectedIndex=0;
- document.getElementById("output").textContent="आपकी तैयार खबर यहाँ दिखाई देगी।";
- document.getElementById("socialOutput").textContent="समाचार तैयार होने के बाद यहाँ पोस्ट बनेगी।";
- document.getElementById("statusMessage").textContent="";
- lastNews="";
+["topic","date","details","source"].forEach(id=>document.getElementById(id).value="");
+["headlineOutput","subheadOutput","reportOutput","factOutput","cautionOutput","facebookOutput","whatsappOutput","xOutput"].forEach(id=>document.getElementById(id).textContent="—");
+document.getElementById("place").value="अमरोहा, उत्तर प्रदेश";
+document.getElementById("statusMessage").textContent="";
 }
 </script>
 </body>
